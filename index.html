@@ -429,6 +429,30 @@ html.cmp .logo2,html.cmp .spd,html.cmp .knob,html.cmp .mid,html.cmp .leap,html.c
 .slot.open .ulev{left:44px!important}
 .b3s{min-height:40px}
 .base3 .hint{min-height:16px!important;font-size:11.5px!important;line-height:16px!important;margin:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- plate lower, bigger middle ---------- */
+.base3{padding:8px 14px calc(var(--sab,0px)*.3 + 4px)!important;gap:5px!important}
+.b3s{min-height:36px!important}
+.mid{height:150px!important;grid-template-columns:150px minmax(0,1fr) 58px!important}
+.spd{width:142px!important;max-width:142px!important;height:142px!important}
+.knob{width:56px!important;height:132px!important}
+.mid .tg .sock{transform:scale(1.12)}
+.mid .tg{gap:6px!important}
+.leap{padding:14px 12px 12px!important;gap:8px!important}
+.keyplate{max-height:250px!important}
+.logo2{font-size:40px!important}
+
+/* small iPhones (SE / mini) */
+html.cmp .hump{height:160px!important}
+html.cmp .eye{height:154px!important}
+html.cmp .runtop .run{height:106px!important;width:64px!important}
+html.cmp .mid{height:116px!important;grid-template-columns:116px minmax(0,1fr) 50px!important}
+html.cmp .spd{width:110px!important;max-width:110px!important;height:110px!important}
+html.cmp .knob{width:48px!important;height:100px!important}
+html.cmp .mid .tg .sock{transform:scale(.9)}
+html.cmp .ribs{padding:4px 14px!important}
+html.cmp .leap{padding:10px 10px 8px!important;gap:4px!important}
+html.cmp .logo2{font-size:30px!important}
 </style>
 <div class="probe" id="probe"></div><div id="fullp"></div>
 <div class="stage" id="stage">
@@ -894,7 +918,7 @@ function fit(){const fr=$('#fullp').getBoundingClientRect(),W=fr.width||innerWid
   const s1=W/400;root.style.setProperty('--s',s1.toFixed(5));root.style.setProperty('--dh',(H/s1).toFixed(1)+'px');
   root.style.setProperty('--sat',(t/s1).toFixed(1)+'px');root.style.setProperty('--sab',(b/s1).toFixed(1)+'px');
   root.style.setProperty('--es',Math.min(W/400,(H*.5)/1000).toFixed(4));
-  const dh=H/s1;root.classList.toggle('cmp',false);root.style.setProperty('--eyeh',Math.round(Math.max(120,Math.min(240,dh*(dh<800?.18:.2))))+'px');}
+  const dh=H/s1;root.classList.toggle('cmp',dh<790);root.style.setProperty('--eyeh',Math.round(Math.max(120,Math.min(240,dh*(dh<800?.18:.2))))+'px');}
 addEventListener('resize',fit);if(window.visualViewport)visualViewport.addEventListener('resize',fit);
 $('#music').onchange=e=>{$('#tracklab').hidden=e.target.value!=='file'};
 $('#track').onchange=e=>{const f=e.target.files[0];if(f){musicEl.src=URL.createObjectURL(f);$('#msg').textContent='Track loaded: '+f.name}};
