@@ -400,8 +400,37 @@ body.editmode #stage{left:50%!important;top:0!important;height:1000px;transform:
 .keyplate{max-height:min(300px,100%)!important;height:100%!important}
 .low{overflow:visible;min-height:140px!important;padding-bottom:22px}
 .leap .kl{white-space:nowrap}
+/* ---------- tuned for iPhone 17 Pro (402x874), scales to others ---------- */
+#fullp{position:fixed;inset:0;pointer-events:none;visibility:hidden}
+html.cmp .logo2,html.cmp .spd,html.cmp .knob,html.cmp .mid,html.cmp .leap,html.cmp .ribs,html.cmp .base3,html.cmp .rbody{}
+.rbody{padding:calc(var(--sat,0px) + 8px) 14px 12px!important;gap:8px!important}
+.hump{flex:none!important;height:196px!important;gap:18px!important;align-items:center!important}
+.eye{height:188px!important;width:auto!important;max-width:none!important;padding:10px!important;border-radius:20px!important}
+.runtop{gap:5px!important}
+.runtop .jewel{width:18px;height:18px}
+.runtop .run{width:72px!important;height:136px!important;min-height:0!important;border-radius:36px!important}
+.runtop .run span{padding:9px 0!important;margin:0 10px!important;font-size:13px}
+.ribs{flex:none!important;padding:7px 14px!important;margin:0 -14px!important}
+.fwin{width:250px!important}
+.leap{flex:1 1 0!important;min-height:0!important;padding:12px 12px 12px!important;gap:6px!important;margin:0 -2px!important}
+.fread{flex:none;padding:0 4px!important}
+.mid{flex:none!important;height:128px;grid-template-columns:128px minmax(0,1fr) 54px!important;gap:6px!important}
+.spd{width:120px!important;max-width:120px!important;height:120px;aspect-ratio:auto!important}
+.knob{width:50px!important;height:110px!important}
+.lensk{gap:3px!important}
+.mid .tgs{align-self:center}
+.low{flex:1 1 0!important;min-height:0!important;padding:0 0 4px!important;display:flex!important;justify-content:center;align-items:center;grid-template-columns:none!important}
+.keyplate{height:100%!important;width:auto!important;max-height:236px!important;max-width:100%!important;aspect-ratio:1}
+.logo2{position:absolute!important;right:12px!important;bottom:10px!important;font-size:36px!important;margin:0!important}
+.base3{padding:10px 14px calc(var(--sab,0px) + 6px)!important;gap:6px!important}
+.b3row{gap:10px!important}
+.cw3{height:40px!important}
+.slot{width:88px!important}
+.slot.open .ulev{left:44px!important}
+.b3s{min-height:40px}
+.base3 .hint{min-height:16px!important;font-size:11.5px!important;line-height:16px!important;margin:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
-<div class="probe" id="probe"></div>
+<div class="probe" id="probe"></div><div id="fullp"></div>
 <div class="stage" id="stage">
 <main class="cam" id="cam">
   <div class="rbody hm">
@@ -860,12 +889,12 @@ pv.onplaying=()=>requestAnimationFrame(segEnd);
 pv.onended=()=>{if(!playing)return;if(idx<list.length-1)cueSeg(idx+1);else{stopPlay();if(exporting)exporting()}};
 function playFrom(i){playing=true;cueSeg(i);pv.play().catch(()=>{})}
 /* fit everything on one screen */
-function fit(){const vv=window.visualViewport,W=(vv?vv.width:innerWidth),H=(vv?vv.height:innerHeight);const ps=getComputedStyle($('#probe'));
+function fit(){const fr=$('#fullp').getBoundingClientRect(),W=fr.width||innerWidth,H=Math.max(fr.height||0,innerHeight);const ps=getComputedStyle($('#probe'));
   const t=parseFloat(ps.paddingTop)||0,b=parseFloat(ps.paddingBottom)||0;const root=document.documentElement;
   const s1=W/400;root.style.setProperty('--s',s1.toFixed(5));root.style.setProperty('--dh',(H/s1).toFixed(1)+'px');
   root.style.setProperty('--sat',(t/s1).toFixed(1)+'px');root.style.setProperty('--sab',(b/s1).toFixed(1)+'px');
   root.style.setProperty('--es',Math.min(W/400,(H*.5)/1000).toFixed(4));
-  const dh=H/s1;root.classList.toggle('cmp',dh<800);root.style.setProperty('--eyeh',Math.round(Math.max(120,Math.min(240,dh*(dh<800?.18:.2))))+'px');}
+  const dh=H/s1;root.classList.toggle('cmp',false);root.style.setProperty('--eyeh',Math.round(Math.max(120,Math.min(240,dh*(dh<800?.18:.2))))+'px');}
 addEventListener('resize',fit);if(window.visualViewport)visualViewport.addEventListener('resize',fit);
 $('#music').onchange=e=>{$('#tracklab').hidden=e.target.value!=='file'};
 $('#track').onchange=e=>{const f=e.target.files[0];if(f){musicEl.src=URL.createObjectURL(f);$('#msg').textContent='Track loaded: '+f.name}};
