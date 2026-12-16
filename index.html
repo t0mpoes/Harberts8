@@ -338,6 +338,50 @@ body.editmode #stage{top:var(--etop,26%)}
 .panel3 .rname{font-size:20px;min-height:40px}
 .rstat{font-size:13px;color:#b7ad9b}
 .msg{min-height:18px;font-size:13px;color:#ffb08f}
+/* ---------- full-bleed: the camera IS the screen ---------- */
+.stage{left:0!important;top:0!important;width:400px;height:var(--dh,900px);transform:scale(var(--s,1))!important;transform-origin:0 0!important}
+body.editmode #stage{left:50%!important;top:0!important;height:1000px;transform:translateX(-50%) scale(var(--es,.4))!important;transform-origin:50% 0!important}
+#cam{height:100%;width:400px;max-width:none;display:flex;flex-direction:column;filter:none}
+.rbody{flex:1 1 auto;min-height:0;border-radius:0 0 30px 30px!important;padding:calc(var(--sat,0px) + 14px) 16px 14px!important;gap:10px!important}
+.hump{flex:1 1 0;min-height:110px;display:flex;align-items:center;justify-content:center;padding-top:0!important}
+.lamp{top:2px!important}
+.eye{height:100%!important;max-height:310px;width:auto!important;max-width:80%;aspect-ratio:4/3.1}
+.ribs{flex:none}
+.leap{flex:1.35 1 0;min-height:0;display:flex!important;flex-direction:column}
+.mid{flex:none}
+.low{flex:1 1 0;min-height:110px;align-items:center}
+.keyplate{height:100%!important;width:auto!important;max-width:100%;max-height:250px;aspect-ratio:1;justify-self:center}
+.run{height:min(150px,100%)}
+.logo2{flex:none}
+.base3{flex:none;margin-top:-6px!important;border-radius:0!important;padding:14px 16px calc(var(--sab,0px) + 10px)!important;gap:10px!important}
+.base3 .hint{margin:2px 0 0!important;min-height:30px;font-size:12px;color:#3d3f41!important;text-shadow:0 1px 0 #ffffff90}
+/* closet full screen too */
+#stage2{left:0!important;top:0!important;width:400px;height:var(--dh,900px);transform:scale(var(--s,1))!important;transform-origin:0 0!important}
+.cab{height:100%;border-radius:0!important;padding:calc(var(--sat,0px) + 12px) 14px calc(var(--sab,0px) + 12px)!important}
+.panel3{flex:1 1 0;min-height:0;overflow:hidden}
+.pdev:not([hidden]){display:flex;flex-direction:column;gap:10px;flex:1;min-height:0}
+.pexp:not([hidden]),.pnew:not([hidden]){display:flex;flex-direction:column;gap:10px}
+.panel3 .screen{flex:1 1 0;min-height:0;max-height:none!important;width:auto!important;max-width:100%;aspect-ratio:4/3}
+/* ---------- balance for every phone height ---------- */
+.hump{flex:0 0 auto!important;min-height:0!important}
+.eye{height:var(--eyeh,220px)!important;max-height:none!important}
+.leap{flex:1 1 auto!important}
+.low{flex:1 1 auto!important;min-height:150px!important}
+.keyplate{max-height:270px!important}
+.run{height:min(170px,100%)!important;min-height:124px}
+.low{min-height:160px!important}
+.logo2{position:relative;z-index:2;margin:-8px 8px -30px 0!important}
+.cmp .ribs{padding:6px 16px!important}
+.cmp .mid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 54px!important}
+.cmp .spd{max-width:112px!important}
+.cmp .knob{height:104px!important;width:48px!important}
+.cmp .tg .sock{transform:scale(.85)}
+.cmp .leap{padding:10px 10px 12px!important;gap:8px!important}
+.cmp .logo2{font-size:36px!important;margin:-6px 6px -26px 0!important}
+.cmp .base3{padding-top:10px!important;gap:6px!important}
+.cmp .base3 .hint{min-height:16px;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmp .cw3{height:38px}
+.cmp .rbody{gap:7px!important}
 </style>
 <div class="probe" id="probe"></div>
 <div class="stage" id="stage">
@@ -413,8 +457,8 @@ body.editmode #stage{top:var(--etop,26%)}
       <button class="tg tgh" id="flip" type="button" aria-pressed="false" aria-label="Switch between rear and front camera"><span class="eng off">Rear</span><span class="sock"><span class="nut"></span><span class="bat"></span></span><span class="eng on">Front</span></button>
       <button class="svc" id="custom" type="button" aria-label="Customize the camera"><i></i><span class="eng">Service</span></button>
     </div>
+    <p class="hint" id="hint">Hold Run to film.</p>
   </div>
-  <p class="hint" id="hint">Hold Run to film.</p>
 </main>
 </div>
 
@@ -800,12 +844,11 @@ pv.onended=()=>{if(!playing)return;if(idx<list.length-1)cueSeg(idx+1);else{stopP
 function playFrom(i){playing=true;cueSeg(i);pv.play().catch(()=>{})}
 /* fit everything on one screen */
 function fit(){const vv=window.visualViewport,W=(vv?vv.width:innerWidth),H=(vv?vv.height:innerHeight);const ps=getComputedStyle($('#probe'));
-  const t=parseFloat(ps.paddingTop)||0,b=parseFloat(ps.paddingBottom)||0,l=parseFloat(ps.paddingLeft)||0,r=parseFloat(ps.paddingRight)||0;
-  const aw=W-l-r-12,ah=H-t-b-12;const root=document.documentElement;
-  const c=$('#stage'),ch=c.offsetHeight||900,ed=cam.classList.contains('editing');
-  const avail=ed?H*.5-t-8:ah;const s1=Math.min(aw/400,avail/ch);root.style.setProperty('--s',s1.toFixed(4));
-  root.style.setProperty('--top',(t+ (ed?avail/2+4:ah/2+6))+'px');root.style.setProperty('--etop',(t+avail/2+4)+'px');
-  const c2=$('#stage2');if(c2){const h2=c2.offsetHeight||800;c2.style.setProperty('--s',Math.min(aw/400,ah/h2).toFixed(4));c2.style.top=(t+ah/2+6)+'px'}}
+  const t=parseFloat(ps.paddingTop)||0,b=parseFloat(ps.paddingBottom)||0;const root=document.documentElement;
+  const s1=W/400;root.style.setProperty('--s',s1.toFixed(5));root.style.setProperty('--dh',(H/s1).toFixed(1)+'px');
+  root.style.setProperty('--sat',(t/s1).toFixed(1)+'px');root.style.setProperty('--sab',(b/s1).toFixed(1)+'px');
+  root.style.setProperty('--es',Math.min(W/400,(H*.5)/1000).toFixed(4));
+  const dh=H/s1;root.classList.toggle('cmp',dh<800);root.style.setProperty('--eyeh',Math.round(Math.max(130,Math.min(300,dh*(dh<800?.2:.235))))+'px');}
 addEventListener('resize',fit);if(window.visualViewport)visualViewport.addEventListener('resize',fit);
 $('#music').onchange=e=>{$('#tracklab').hidden=e.target.value!=='file'};
 $('#track').onchange=e=>{const f=e.target.files[0];if(f){musicEl.src=URL.createObjectURL(f);$('#msg').textContent='Track loaded: '+f.name}};
