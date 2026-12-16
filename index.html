@@ -483,6 +483,19 @@ html.cmp .logo2{font-size:30px!important}
 .sab{margin:12px 0;font:400 17px/1.35 -apple-system,system-ui,sans-serif;color:#e9e3d6}
 .sdel{width:100%;background:none;border:0;color:#ff6b5b;cursor:pointer;justify-content:flex-start}
 .cab{position:relative}
+
+/* ---------- projector canvas + scan sheet ---------- */
+.screen{position:relative}
+.pvh{position:absolute!important;width:2px!important;height:2px!important;opacity:0;pointer-events:none}
+#pc{width:100%;height:100%;display:block;object-fit:contain;background:#000}
+.panel3{position:relative}
+.scanp{position:absolute;left:0;right:0;bottom:0;top:auto;height:58%;box-shadow:0 -8px 20px #000a;z-index:4;background:#1c1c1e;border-radius:12px;display:flex;flex-direction:column;color:#e9e3d6;overflow:hidden}
+.scanp[hidden]{display:none!important}
+.sh2{height:54px!important}
+.sh2 .sdone{top:5px}
+.sgrid{flex:1;min-height:0;overflow-y:auto;padding:4px 14px 12px}
+.sgrid input[type=range]{width:100%;height:34px;accent-color:#e8d4a0;margin:0 0 4px}
+.sgrid .sr{min-height:40px;font-size:16px}
 </style>
 <div class="probe" id="probe"></div><div id="fullp"></div>
 <div class="stage" id="stage">
@@ -664,7 +677,7 @@ html.cmp .logo2{font-size:30px!important}
         <div class="row3"><button class="rbtn dk" id="discard" type="button">Throw away</button></div>
       </div>
       <div class="pdev" id="pdev" hidden>
-        <div class="screen"><video id="pv" playsinline></video><div class="empty" id="empty">No footage.</div></div>
+        <div class="screen"><video id="pv" playsinline muted class="pvh"></video><canvas id="pc" width="960" height="720"></canvas><div class="empty" id="empty">No footage.</div></div>
         <input class="rname" id="rname" maxlength="40" aria-label="Roll name">
         <div class="rstat" id="rstat"></div>
         <div class="row3">
@@ -672,9 +685,22 @@ html.cmp .logo2{font-size:30px!important}
           <select id="music" aria-label="Soundtrack"><option value="rattle">Projector rattle</option><option value="none">Silent</option><option value="file">Your own track…</option></select>
           <label class="rbtn" id="tracklab" hidden>Pick track<input type="file" id="track" accept="audio/*" hidden></label>
         </div>
-        <div class="row3"><button class="rbtn" id="export" type="button">Export reel</button><button class="rbtn dk" id="delroll" type="button">Delete roll</button></div>
+        <div class="row3"><button class="rbtn" id="scanbtn" type="button">Scan</button><button class="rbtn" id="export" type="button">Export roll</button><button class="rbtn dk" id="delroll" type="button">Delete</button></div>
       </div>
       <div class="msg" id="msg"></div>
+      <div class="scanp" id="scanp" hidden>
+        <div class="sethd sh2"><h3>Scan settings</h3><button class="sdone" id="scandone" type="button">Done</button></div>
+        <div class="sgrid">
+          <div class="sr"><span>Film exposure</span><b id="kvexp"></b></div><input type="range" id="kexp" min="-2" max="2" step="0.25">
+          <div class="sr"><span>Scan lift</span><b id="kvlift"></b></div><input type="range" id="klift" min="0" max="1" step="0.05">
+          <div class="sr"><span>Grain</span><b id="kvgrain"></b></div><input type="range" id="kgrain" min="0" max="2" step="0.05">
+          <div class="sr"><span>Halation</span><b id="kvhal"></b></div><input type="range" id="khal" min="0" max="2" step="0.05">
+          <div class="chips" id="kchips"><button type="button" data-e="0" data-l="0">Normal</button><button type="button" data-e="-1" data-l="0.3">−1 + lift</button><button type="button" data-e="-2" data-l="0.6">−2 + lift</button><button type="button" data-e="1" data-l="0">+1</button></div>
+          <label class="sr tgl"><span>Gate weave</span><input type="checkbox" id="kweave"><i></i></label>
+          <label class="sr tgl"><span>Dust &amp; scratches</span><input type="checkbox" id="kdust"><i></i></label>
+          <p class="sn" id="knote">Rescans the developed roll. Changes show straight away in the projector and in every export.</p>
+        </div>
+      </div>
     </div>
     <div class="setp" id="setp" hidden>
       <div class="sethd"><h3>Settings</h3><button class="sdone" id="setdone" type="button">Done</button></div>
@@ -697,8 +723,8 @@ html.cmp .logo2{font-size:30px!important}
           <label class="sr tgl"><span>Gate weave</span><input type="checkbox" id="sweave"><i></i></label>
           <label class="sr tgl"><span>Dust &amp; scratches</span><input type="checkbox" id="sdust"><i></i></label>
         </div>
-        <p class="sn">Applies to new footage. What you already shot keeps its look.</p>
-        <h4>Default scan settings</h4>
+        <p class="sn">Default look for newly developed rolls. You can rescan any developed roll later in the closet with Scan.</p>
+        <h4>Default scan settings for new rolls</h4>
         <div class="grp">
           <div class="sr"><span>Film exposure</span><b id="vexp"></b></div><input type="range" id="sexp" min="-2" max="2" step="0.25">
           <div class="sr"><span>Scan lift</span><b id="vlift"></b></div><input type="range" id="slift" min="0" max="1" step="0.05">
@@ -751,21 +777,23 @@ async function load(){const d=await DB;if(!d)return null;return new Promise(r=>{
 let cfg={res:'max',grain:1,gsz:1,hal:1,vig:1,weave:true,dust:true,exp:0,lift:0,haptics:true,sound:true};
 const RES={std:[1440,1080,12e6],high:[2160,1620,24e6],max:[2880,2160,40e6]};
 const cv=document.createElement('canvas');cv.width=2880;cv.height=2160;
-const gl=cv.getContext('webgl',{preserveDrawingBuffer:true,antialias:false});
 const VS='attribute vec2 p;varying vec2 uv;void main(){uv=p*.5+.5;gl_Position=vec4(p,0,1);}';
 const FS=`#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
 #else
 precision mediump float;
 #endif
-uniform sampler2D t,t2;uniform vec2 sc,wv,res;uniform float tm,bw,ex,zm,fk,gon,gamt,gsz,hal,dust,vig,expo,lift;varying vec2 uv;
+uniform sampler2D t,t2;uniform vec2 sc,wv,res;uniform float tm,bw,ex,zm,fk,gon,gamt,gsz,hal,dust,vig,expo,lift,mode;varying vec2 uv;
 float h(vec2 p){vec3 p3=fract(vec3(p.xyx)*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+1.),f.x),f.y);}
 float gr(vec2 px,float s){vec2 o=vec2(h(vec2(s,1.7)),h(vec2(s,9.2)))*600.;return vn(px/1.7+o)*.5+vn(px/3.4+o*1.31)*.32+vn(px/.95+o*.77)*.18-.5;}
 vec3 S(vec2 p){vec2 q=(p-.5)*sc/zm+.5+wv;return texture2D(t,clamp(q,0.,1.)).rgb;}
 float L(vec3 c){return dot(c,vec3(.299,.587,.114));}
 void main(){
- vec2 u=uv;float r=.0021,q=r*.7071;
+ vec2 u=uv;
+ if(mode<.5){vec3 c0=S(u)*ex;if(gon>.5){vec3 g0=texture2D(t2,uv).rgb;c0=1.-(1.-clamp(c0,0.,1.))*(1.-g0);}gl_FragColor=vec4(clamp(c0,0.,1.),1.);return;}
+ if(mode>1.5){gl_FragColor=vec4(S(u),1.);return;}
+ float r=.0021,q=r*.7071;
  vec3 c=(S(u)*4.+(S(u+vec2(r,0))+S(u-vec2(r,0))+S(u+vec2(0,r))+S(u-vec2(0,r)))*2.+S(u+vec2(q,q))+S(u-vec2(q,q))+S(u+vec2(q,-q))+S(u-vec2(q,q)*vec2(1.,-1.)))/16.;
  vec3 g=vec3(0);for(int i=0;i<8;i++){float a=float(i)*.785;g+=S(u+vec2(cos(a),sin(a))*.018);} g/=8.;
  float hl=max(L(g)*ex-.62,0.);
@@ -789,19 +817,17 @@ void main(){
  vec2 b=abs(v)-vec2(.5-.045);float m=length(max(b,0.))-.045;c*=smoothstep(.004,-.004,m+.004);
  if(gon>.5){vec3 g2=texture2D(t2,uv).rgb;c=1.-(1.-clamp(c,0.,1.))*(1.-g2*.9);}
  gl_FragColor=vec4(clamp(c,0.,1.),1.);}`;
-function sh(type,s){const o=gl.createShader(type);gl.shaderSource(o,s);gl.compileShader(o);return o}
-const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
-gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
-const ap=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(ap);gl.vertexAttribPointer(ap,2,gl.FLOAT,false,0,0);
-const U={};['t','t2','sc','wv','res','tm','bw','ex','zm','fk','gon','gamt','gsz','hal','dust','vig','expo','lift'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
-gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
-[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE));
-gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
-gl.viewport(0,0,cv.width,cv.height);
+function mkGL(c){const g=c.getContext('webgl',{preserveDrawingBuffer:true,antialias:false,premultipliedAlpha:false});
+  const sh=(type,src)=>{const o=g.createShader(type);g.shaderSource(o,src);g.compileShader(o);return o};
+  const pr=g.createProgram();g.attachShader(pr,sh(g.VERTEX_SHADER,VS));g.attachShader(pr,sh(g.FRAGMENT_SHADER,FS));g.linkProgram(pr);g.useProgram(pr);
+  g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),g.STATIC_DRAW);
+  const ap=g.getAttribLocation(pr,'p');g.enableVertexAttribArray(ap);g.vertexAttribPointer(ap,2,g.FLOAT,false,0,0);
+  const U={};['t','t2','sc','wv','res','tm','bw','ex','zm','fk','gon','gamt','gsz','hal','dust','vig','expo','lift','mode'].forEach(n=>U[n]=g.getUniformLocation(pr,n));
+  const mk=()=>{const t=g.createTexture();g.bindTexture(g.TEXTURE_2D,t);[g.TEXTURE_WRAP_S,g.TEXTURE_WRAP_T].forEach(k=>g.texParameteri(g.TEXTURE_2D,k,g.CLAMP_TO_EDGE));g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.LINEAR);return t};
+  g.activeTexture(g.TEXTURE1);mk();g.activeTexture(g.TEXTURE0);mk();g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,true);g.uniform1i(U.t,0);g.uniform1i(U.t2,1);g.viewport(0,0,c.width,c.height);
+  return {gl:g,U}}
+const G1=mkGL(cv),gl=G1.gl,U=G1.U;
 function applyRes(){const r=RES[cfg.res]||RES.max;if(cv.width!==r[0]){cv.width=r[0];cv.height=r[1];gl.viewport(0,0,r[0],r[1]);if(cvStream){cvStream.getTracks().forEach(t=>t.stop());cvStream=null}}}
-const tex2=gl.createTexture();gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tex2);
-[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
-gl.activeTexture(gl.TEXTURE0);gl.uniform1i(U.t,0);gl.uniform1i(U.t2,1);
 
 const zoomTotal=()=>st.f/13;
 function draw(now){
@@ -813,11 +839,11 @@ function draw(now){
   gl.uniform2f(U.res,cv.width,cv.height);gl.uniform1f(U.tm,s);gl.uniform1f(U.bw,st.bw);gl.uniform1f(U.ex,st.bl?2:1.05);
   gl.uniform1f(U.zm,zoomTotal());gl.uniform1f(U.fk,.96+Math.random()*.06);
   let gon=0;if(gSeg&&ghost.readyState>=2&&ghost.videoWidth){gl.activeTexture(gl.TEXTURE1);try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,ghost);gon=1}catch(e){}gl.activeTexture(gl.TEXTURE0)}
-  gl.uniform1f(U.gon,gon);
+  gl.uniform1f(U.gon,gon);gl.uniform1f(U.mode,0);
   gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
 }
 let lastF=0;
-function loop(now){requestAnimationFrame(loop);meter(now);
+function loop(now){requestAnimationFrame(loop);meter(now);scanTick(now);
   if(rec){const pn=performance.now();st.pos+=Math.min(Math.max(0,pn-lastTick)/1000,.25)*(st.slow?3:1);lastTick=pn;if(st.pos>=lim()){st.pos=lim();stopRec();}st.used=Math.max(st.used,st.pos);ghostSync();ui();}
   else if(wind){const dt=Math.min((now-lastTick)/1000,.1);lastTick=now;const np=Math.min(st.used,Math.max(0,st.pos+wind*dt*5));if(np!==st.pos){st.pos=np;ui();if(now-lastGS>120){lastGS=now;ghostShow()}}else stopWind()}
   if(now-lastF<1000/(rec&&st.slow?54:18)-2)return;lastF=now;if(rec&&src.readyState>=2)draw(now);}
@@ -877,7 +903,7 @@ function startRec(){
   const br=(RES[cfg.res]||RES.max)[2];try{mr=new MediaRecorder(cvStream,MIME?{mimeType:MIME,videoBitsPerSecond:br}:{})}catch(e){try{mr=new MediaRecorder(cvStream,MIME?{mimeType:MIME,videoBitsPerSecond:Math.min(br,16e6)}:{})}catch(e2){return flash('Recording failed to start. Try a lower resolution in Settings.')}}
   const m=mr;lastRec=m;m.done=new Promise(res=>m._res=res);m.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
   m.p0=st.pos;m.k=st.slow?3:1;recK=m.k;recBase=st.segs.slice();gSeg=null;
-  m.onstop=()=>{if(ch.reduce((a,x)=>a+x.size,0)<=200&&cfg.res==='max'){cfg.res='high';applyRes();saveCfg();flash('That clip could not be recorded at 2880\u00d72160. Switched to 2160\u00d71620.')}const b=new Blob(ch,{type:m.mimeType||MIME||'video/webm'});const d=(m.p1||st.pos)-m.p0;if(b.size>200&&d>.05){st.segs=insertSeg(st.segs,{blob:b,start:m.p0,dur:d,inPt:0,k:m.k});save()}ui();ghostShow();m._res()};
+  m.onstop=()=>{if(ch.reduce((a,x)=>a+x.size,0)<=200&&cfg.res==='max'){cfg.res='high';applyRes();saveCfg();flash('That clip could not be recorded at 2880\u00d72160. Switched to 2160\u00d71620.')}const b=new Blob(ch,{type:m.mimeType||MIME||'video/webm'});const d=(m.p1||st.pos)-m.p0;if(b.size>200&&d>.05){st.segs=insertSeg(st.segs,{blob:b,start:m.p0,dur:d,inPt:0,k:m.k,raw:1});save()}ui();ghostShow();m._res()};
   m.start(250);rec=true;lastTick=performance.now();motorOn(true);buzz(true);cam.classList.add('recon');ui();
 }
 function stopRec(){if(!rec)return;rec=false;mr.p1=st.pos;gSeg=null;ghost.pause();try{mr.stop()}catch(e){}if(fileSrc)src.pause();motorOn(false);buzz(false);cam.classList.remove('recon');save();ui()}
@@ -945,7 +971,7 @@ function shelves(){
   const on=document.querySelector('#reel .on');if(on)on.scrollIntoView({block:'nearest',inline:'center'});
 }
 function panel(){
-  stopPlay();const r=sel2&&rolls.find(x=>x.id===sel2.id);
+  stopPlay();$('#scanp').hidden=true;pcSize(960,720);const r=sel2&&rolls.find(x=>x.id===sel2.id);
   $('#pnew').hidden=!!r;$('#pexp').hidden=!(r&&!isDev(r));$('#pdev').hidden=!(r&&isDev(r));
   $('#pnew .ptxt').textContent=st.loaded?'There is still a cartridge in the camera.':'The camera is empty. Load a fresh roll, or pick an exposed cartridge to double expose it.';
   if(r&&!isDev(r)){$('#ename').value=r.name;$('#estat').textContent=`${r.segs.length} shot${r.segs.length===1?'':'s'} · ${(r.len/4).toFixed(1)} of ${r.cart/4} ft exposed · ${r.bw?'black & white':'colour'} · not developed`;cur=null;list=[]}
@@ -989,7 +1015,7 @@ function develop(r){
   const T=7000,t0=performance.now();
   (function tk(now){const k=Math.min((now-t0)/T,1);bar.style.width=k*100+'%';const s=steps[Math.min(4,Math.floor(k*5))];$('#labh').textContent=s[0];$('#labp').textContent=s[1];
     if(k<1)return requestAnimationFrame(tk);
-    ov.classList.remove('on');r.state='developed';r.date=Date.now();saveRolls();sel2={id:r.id};shelves();panel()})(t0);
+    ov.classList.remove('on');r.state='developed';r.date=Date.now();r.scan=defScan();saveRolls();sel2={id:r.id};shelves();panel()})(t0);
 }
 function cueSeg(i){const sg=list[i];if(!sg)return;idx=i;const u=bu(sg.blob);
   const go=()=>{try{pv.currentTime=sg.inPt;pv.playbackRate=1/(sg.k||1)}catch(e){}if(playing)pv.play().catch(()=>{})};
@@ -1016,27 +1042,29 @@ function stopPlay(){playing=false;pv.pause();soundOff();$('#play').textContent='
 $('#play').onclick=()=>{if(!list.length||exporting)return;audio();if(playing)return stopPlay();$('#play').textContent='Stop';soundOn(actx&&actx.destination);playFrom(0)};
 
 $('#export').onclick=async()=>{
-  if(!list.length||exporting)return;const a=audio();if(!window.MediaRecorder)return $('#msg').textContent='This browser cannot export video.';
-  stopPlay();$('#msg').textContent='Exporting: the reel plays through once in real time…';
-  const ec=document.createElement('canvas');ec.width=cv.width;ec.height=cv.height;const x=ec.getContext('2d');
+  if(!list.length||exporting||!cur)return;const a=audio();if(!window.MediaRecorder)return $('#msg').textContent='This browser cannot export video.';
+  stopPlay();$('#scanp').hidden=true;const R0=RES[cfg.res]||RES.max;pcSize(R0[0],R0[1]);
+  $('#msg').textContent=`Exporting ${R0[0]}×${R0[1]}: the roll plays through once in real time…`;
   const dest=a?a.createMediaStreamDestination():null;
-  const ms=new MediaStream([...ec.captureStream(18).getVideoTracks(),...(dest?dest.stream.getAudioTracks():[])]);
-  const parts=[];let r;try{r=new MediaRecorder(ms,MIME?{mimeType:MIME,videoBitsPerSecond:(RES[cfg.res]||RES.max)[2]}:{})}catch(e){return $('#msg').textContent='Export failed to start.'}
+  const vs=pc.captureStream(30);const ms=new MediaStream([...vs.getVideoTracks(),...(dest?dest.stream.getAudioTracks():[])]);
+  const parts=[];let r;try{r=new MediaRecorder(ms,MIME?{mimeType:MIME,videoBitsPerSecond:R0[2]}:{})}catch(e){try{r=new MediaRecorder(ms,MIME?{mimeType:MIME,videoBitsPerSecond:16e6}:{})}catch(e2){pcSize(960,720);return $('#msg').textContent='Export failed to start.'}}
   r.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};
-  let run=true;(function paint(){if(!run)return;x.fillStyle='#000';x.fillRect(0,0,ec.width,ec.height);if(pv.readyState>=2)x.drawImage(pv,0,0,ec.width,ec.height);requestAnimationFrame(paint)})();
-  r.onstop=async()=>{run=false;const type=r.mimeType||MIME||'video/webm';const blob=new Blob(parts,{type});const name=(cur?cur.name.replace(/[^\w -]+/g,'').trim().replace(/\s+/g,'-'):'harberts8-reel')+'.'+(type.includes('mp4')?'mp4':'webm');
-    exporting=null;$('#play').disabled=false;$('#export').disabled=false;
-    if(NP&&NP.Filesystem&&NP.Share){try{$('#msg').textContent='Preparing your reel…';
+  r.onstop=async()=>{vs.getTracks().forEach(t=>t.stop());pcSize(960,720);const type=r.mimeType||MIME||'video/webm';const blob=new Blob(parts,{type});const name=(cur?cur.name.replace(/[^\w -]+/g,'').trim().replace(/\s+/g,'-'):'harberts8-roll')+'.'+(type.includes('mp4')?'mp4':'webm');
+    exporting=null;$('#play').disabled=false;$('#export').disabled=false;$('#scanbtn').disabled=false;
+    if(blob.size<1000)return $('#msg').textContent='Export failed. Try a lower resolution in Settings.';
+    if(NP&&NP.Filesystem&&NP.Share){try{$('#msg').textContent='Preparing your roll…';
       const b64=await new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>ok(String(fr.result).split(',')[1]);fr.onerror=no;fr.readAsDataURL(blob)});
       const w=await NP.Filesystem.writeFile({path:name,data:b64,directory:'CACHE'});
-      await NP.Share.share({title:'Harberts 8 reel',files:[w.uri]});$('#msg').textContent='Reel ready. Choose Save Video to put it in Photos.';}catch(e){$('#msg').textContent='Export not saved.'}return}
-    try{const d=window.claude&&await window.claude.use('downloads');if(d){await d.save({filename:name,data:blob});$('#msg').textContent='Reel exported.';return}}catch(e){}
+      await NP.Share.share({title:cur?cur.name:'Harberts 8 roll',files:[w.uri]});$('#msg').textContent='Choose Save Video to put it in Photos.';}catch(e){$('#msg').textContent='Export not saved.'}return}
+    try{const f=new File([blob],name,{type});if(navigator.canShare&&navigator.canShare({files:[f]})){exportFile=f;$('#msg').innerHTML='';const bt=document.createElement('button');bt.className='rbtn red';bt.type='button';bt.textContent='Save to Photos / Share';bt.onclick=async()=>{try{await navigator.share({files:[exportFile],title:name});$('#msg').textContent='Shared.'}catch(e){}};$('#msg').appendChild(bt);return}}catch(e){}
+    try{const d=window.claude&&await window.claude.use('downloads');if(d){await d.save({filename:name,data:blob});$('#msg').textContent='Roll exported.';return}}catch(e){}
     const u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();
-    $('#msg').textContent='Reel exported as '+name+'.';};
+    $('#msg').textContent='Roll exported as '+name+'.';};
   exporting=()=>{setTimeout(()=>r.stop(),300)};
-  $('#play').disabled=true;$('#export').disabled=true;
+  $('#play').disabled=true;$('#export').disabled=true;$('#scanbtn').disabled=true;
   r.start(500);soundOn(dest||undefined);playFrom(0);
 };
+let exportFile=null;
 
 /* ---------- customize: finishes, stickers, labels, viewfinder ---------- */
 let custom={fin:'champagne',aid:'prism',u:'ft',stk:[]},sel=-1;
@@ -1134,6 +1162,31 @@ $('#speed').onclick=()=>{if(rec)return flash('Let go of Run before changing spee
  kn.addEventListener('pointerdown',e=>{e.preventDefault();kn.setPointerCapture(e.pointerId);kz={y:e.clientY,f:st.f}});
  kn.addEventListener('pointermove',e=>{if(!kz)return;const f=Math.min(48,Math.max(13,kz.f+(kz.y-e.clientY)*.25));if(Math.abs(f-st.f)>=.5){st.f=Math.round(f*2)/2;if(NP&&NP.Haptics&&Math.round(st.f)%3===0)NP.Haptics.selectionChanged&&NP.Haptics.selectionChanged().catch(()=>{});ui()}});
  ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>kn.addEventListener(ev,()=>{kz=null}));}
+/* ---------- projector: scan renderer ---------- */
+const pc=$('#pc'),G2=mkGL(pc);let pcDirty=true,lastPc=0;
+const defScan=()=>({exp:cfg.exp,lift:cfg.lift,grain:cfg.grain,gsz:cfg.gsz,hal:cfg.hal,vig:cfg.vig,weave:!!cfg.weave,dust:!!cfg.dust});
+function scanDraw(now){const g=G2.gl,u=G2.U,sg=list[idx];if(!cur||!sg||pv.readyState<2||!pv.videoWidth)return;
+  try{g.activeTexture(g.TEXTURE0);g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,pv)}catch(e){return}
+  const sc=cur.scan||(cur.scan=defScan()),s=now/1000,wk=sc.weave?1:0;
+  const va=pv.videoWidth/pv.videoHeight,ta=4/3;g.uniform2f(u.sc,va>ta?ta/va:1,va>ta?1:va/ta);
+  g.uniform1f(u.mode,sg.raw?1:2);g.uniform1f(u.zm,1);g.uniform1f(u.ex,1.05);g.uniform1f(u.bw,cur.bw?1:0);g.uniform1f(u.tm,s);g.uniform1f(u.gon,0);
+  g.uniform1f(u.gamt,sc.grain);g.uniform1f(u.gsz,sc.gsz||1);g.uniform1f(u.hal,sc.hal);g.uniform1f(u.dust,sc.dust?1:0);g.uniform1f(u.vig,sc.vig==null?1:sc.vig);g.uniform1f(u.expo,Math.pow(2,sc.exp));g.uniform1f(u.lift,sc.lift);
+  g.uniform2f(u.wv,wk*(Math.sin(s*7.3)+Math.sin(s*17.1))*.0009,wk*(Math.sin(s*5.1)+Math.random()-.5)*.0016);g.uniform1f(u.fk,.96+Math.random()*.06);g.uniform2f(u.res,pc.width,pc.height);
+  g.drawArrays(g.TRIANGLE_STRIP,0,4);pcDirty=false}
+function scanTick(now){if(!$('#reel').classList.contains('on')||$('#pdev').hidden)return;if((playing&&now-lastPc>=1000/18-2)||pcDirty){lastPc=now;scanDraw(now)}}
+function pcSize(w,h){if(pc.width!==w){pc.width=w;pc.height=h;G2.gl.viewport(0,0,w,h)}pcDirty=true}
+pv.addEventListener('seeked',()=>{pcDirty=true});pv.addEventListener('loadeddata',()=>{pcDirty=true});
+/* scan sheet */
+function scanUI(){const sc=cur&&(cur.scan||(cur.scan=defScan()));if(!sc)return;
+  $('#kexp').value=sc.exp;$('#kvexp').textContent=(sc.exp>=0?'+':'')+(+sc.exp).toFixed(2)+' stops';$('#klift').value=sc.lift;$('#kvlift').textContent='+'+(+sc.lift).toFixed(2)+' stops';
+  $('#kgrain').value=sc.grain;$('#kvgrain').textContent=Math.round(sc.grain*100)+'%';$('#khal').value=sc.hal;$('#kvhal').textContent=Math.round(sc.hal*100)+'%';
+  $('#kweave').checked=!!sc.weave;$('#kdust').checked=!!sc.dust;
+  $('#knote').textContent=cur.segs.some(g=>!g.raw)?'Part of this roll was filmed with an older version, with its look burned in. Those shots stay as they are.':'Rescans the developed roll. Changes show straight away in the projector and in every export.'}
+$('#scanbtn').onclick=()=>{if(!cur||exporting)return;scanUI();$('#scanp').hidden=false;pcDirty=true;tick()};
+$('#scandone').onclick=()=>{$('#scanp').hidden=true;saveRolls()};
+[['kexp','exp'],['klift','lift'],['kgrain','grain'],['khal','hal']].forEach(([id,k])=>{$('#'+id).oninput=e=>{if(!cur)return;cur.scan[k]=+e.target.value;scanUI();pcDirty=true}});
+[['kweave','weave'],['kdust','dust']].forEach(([id,k])=>{$('#'+id).onchange=e=>{if(!cur)return;cur.scan[k]=e.target.checked;pcDirty=true;tick()}});
+$('#kchips').onclick=e=>{const b=e.target.closest('[data-e]');if(!b||!cur)return;cur.scan.exp=+b.dataset.e;cur.scan.lift=+b.dataset.l;scanUI();pcDirty=true;tick()};
 /* ---------- resolution check ---------- */
 let probed=false,probing=null;
 async function probeMax(){if(!window.MediaRecorder||!MIME)return true;let s2,iv;try{
