@@ -599,13 +599,12 @@ html.cmp .logo2{font-size:30px!important}
 </div>
 
 <section class="sheet" id="sheet" aria-label="Customize camera">
-  <div class="sh1"><h2>Customize<small>Finish · stickers · labels · viewfinder</small></h2><button id="done" type="button">Done</button></div>
-  <div class="tool" id="tool">
+    <div class="tool" id="tool">
     <button type="button" data-t="smaller" aria-label="Smaller">−</button><button type="button" data-t="bigger" aria-label="Bigger">+</button>
     <button type="button" data-t="left" aria-label="Rotate left">⟲</button><button type="button" data-t="right" aria-label="Rotate right">⟳</button>
     <button type="button" data-t="front">To front</button><button type="button" data-t="del" class="del">Remove</button>
   </div>
-  <div class="tabs" role="tablist"><button type="button" role="tab" data-tab="fin" aria-selected="true">Finish</button><button type="button" role="tab" data-tab="stk">Stickers</button><button type="button" role="tab" data-tab="lab">Labels</button><button type="button" role="tab" data-tab="vf">Camera</button></div>
+  <div class="sh1"><div class="tabs" role="tablist"><button type="button" role="tab" data-tab="fin" aria-selected="true">Finish</button><button type="button" role="tab" data-tab="stk">Stickers</button><button type="button" role="tab" data-tab="lab">Labels</button><button type="button" role="tab" data-tab="vf">Camera</button></div><button id="done" type="button">Done</button></div>
   <div class="pane" id="p-fin"><div class="sw6" id="fins"></div></div>
   <div class="pane" id="p-stk" hidden><div class="grid" id="stkgrid"></div><p class="note">Tap a sticker to add it. Drag it on the camera; pinch with two fingers to resize and turn.</p></div>
   <div class="pane" id="p-lab" hidden><div class="lbl2"><input id="labtxt" maxlength="24" placeholder="Roll 01 · Tom's cam" aria-label="Label text"><div class="r"><button type="button" id="addtape">Masking tape</button><button type="button" id="adddymo">Dymo label</button></div></div></div>
@@ -697,12 +696,34 @@ html.cmp .logo2{font-size:30px!important}
 .fcarts{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));justify-items:center;gap:16px 10px;overflow-x:hidden;overflow-y:auto;flex:1 1 0;min-height:130px;padding:4px 2px 2px;scroll-snap-type:y proximity;overscroll-behavior:contain}
 .fc{width:104px;scroll-snap-align:start}
 .pnew:not([hidden]){flex:1 1 0;min-height:0}
+
+/* ---------- customize: camera stays full size, sheet replaces the base plate ---------- */
+body.editmode #stage{left:0!important;top:0!important;height:var(--dh,900px)!important;transform:scale(var(--s,1))!important;transform-origin:0 0!important}
+.sheet{height:var(--sheeth,160px);max-height:none;border-radius:10px 10px 0 0;padding:8px 12px calc(env(safe-area-inset-bottom)*.3 + 6px);gap:6px;box-shadow:0 -4px 14px #0008}
+.sheet .sh1{gap:8px}
+.sheet .tabs{flex:1;min-width:0;margin:0;scrollbar-width:none}
+.sheet .tabs::-webkit-scrollbar{display:none}
+.sheet .tabs button{min-height:34px;font-size:13px;padding:0 12px}
+.sheet .sh1 #done{flex:none;min-height:34px;padding:0 14px}
+.sheet .tool{position:absolute;left:12px;right:12px;bottom:calc(100% + 8px);margin:0;box-shadow:0 6px 16px #0006}
+.sheet .sw6{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.sheet .sw6 button{min-height:52px;font-size:11px;padding:6px 4px;gap:4px}
+.sheet .grid{grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px}
+.sheet .grid button,.sheet .grid label{min-height:54px;padding:6px}
+.sheet .note{margin-top:6px}
+/* ---------- projector over the exposed shelf ---------- */
+#shExp{position:relative}
+#shExp>.screen{display:none}
+.cab.proj #shExp .srow3{min-height:max(130px,min(250px,calc((var(--dh,900px) - 430px)/2)));visibility:hidden}
+.cab.proj #shExp .slab{visibility:hidden}
+.cab.proj #shExp>.screen{display:block;position:absolute;inset:6px;aspect-ratio:auto;border-radius:8px;z-index:3;box-shadow:inset 0 0 0 2px #000,0 0 40px #ffe7b322}
+#shExp>.screen canvas{object-fit:contain}
 </style>
 <section class="reel" id="reel" aria-label="Film closet">
   <div class="stage" id="stage2">
   <div class="cab">
     <div class="ctop3"><h2>Film closet</h2><span class="cbtns"><button class="rbtn" id="setbtn" type="button">Settings</button><button class="rbtn" id="back" type="button">Close</button></span></div>
-    <div class="shelf3"><div class="slab eng w">Exposed · not developed</div><div class="srow3" id="rowExp"></div></div>
+    <div class="shelf3" id="shExp"><div class="slab eng w">Exposed · not developed</div><div class="srow3" id="rowExp"></div><div class="screen"><video id="pv" playsinline muted class="pvh"></video><canvas id="pc" width="960" height="720"></canvas><div class="empty" id="empty">No footage.</div></div></div>
     <div class="shelf3"><div class="slab eng w">Developed</div><div class="srow3" id="rowDev"></div></div>
     <div class="panel3" id="panel">
       <div class="pnew" id="pnew">
@@ -716,7 +737,6 @@ html.cmp .logo2{font-size:30px!important}
         <div class="row3"><button class="rbtn dk" id="discard" type="button">Throw away</button></div>
       </div>
       <div class="pdev" id="pdev" hidden>
-        <div class="screen"><video id="pv" playsinline muted class="pvh"></video><canvas id="pc" width="960" height="720"></canvas><div class="empty" id="empty">No footage.</div></div>
         <input class="rname" id="rname" maxlength="40" aria-label="Roll name">
         <div class="rstat" id="rstat"></div>
         <div class="row3">
@@ -866,7 +886,7 @@ function mkGL(c){const g=c.getContext('webgl',{preserveDrawingBuffer:true,antial
   g.activeTexture(g.TEXTURE1);mk();g.activeTexture(g.TEXTURE0);mk();g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,true);g.uniform1i(U.t,0);g.uniform1i(U.t2,1);g.viewport(0,0,c.width,c.height);
   return {gl:g,U}}
 const G1=mkGL(cv),gl=G1.gl,U=G1.U;
-function applyRes(){const r=RES[cfg.res]||RES.max;if(cv.width!==r[0]){cv.width=r[0];cv.height=r[1];gl.viewport(0,0,r[0],r[1]);if(cvStream){cvStream.getTracks().forEach(t=>t.stop());cvStream=null}}}
+function applyRes(){let r=RES[cfg.res]||RES.max;const vw=live&&src.videoWidth,vh=src.videoHeight;if(vw&&vh&&st.facing==='user'){const cw=vw/vh>4/3?vh*4/3:vw;if(cw<r[0]){const w=Math.max(640,Math.floor(cw/16)*16);r=[w,w*3/4]}}if(cv.width!==r[0]){cv.width=r[0];cv.height=r[1];gl.viewport(0,0,r[0],r[1]);if(cvStream){cvStream.getTracks().forEach(t=>t.stop());cvStream=null}}}
 
 const zoomTotal=()=>st.f/13;
 function draw(now){
@@ -893,9 +913,9 @@ async function startCam(){
   $('#nocamtxt').textContent='Starting camera…';
   if(stream)stream.getTracks().forEach(t=>t.stop());
   try{
-    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:st.facing,width:{ideal:cfg.res==='std'?1920:3840},height:{ideal:cfg.res==='std'?1440:2160},frameRate:{ideal:30}},audio:false});
+    const front=st.facing==='user';stream=await navigator.mediaDevices.getUserMedia({video:front?{facingMode:'user',aspectRatio:{ideal:4/3},width:{ideal:cfg.res==='std'?1440:2880},height:{ideal:cfg.res==='std'?1080:2160},frameRate:{ideal:30}}:{facingMode:st.facing,width:{ideal:cfg.res==='std'?1920:3840},height:{ideal:cfg.res==='std'?1440:2160},frameRate:{ideal:30}},audio:false});
     src.removeAttribute('src');src.srcObject=stream;src.loop=false;await src.play();
-    live=true;fileSrc=false;track=stream.getVideoTracks()[0];if(cfg.res==='max'&&!probed)setTimeout(()=>checkMax(false),1500);setTimeout(()=>{const e=$('#camres');if(e)e.textContent=src.videoWidth?`${src.videoWidth}×${src.videoHeight}`:'–'},800);
+    live=true;fileSrc=false;if(!src.videoWidth)await new Promise(r=>src.addEventListener('loadedmetadata',r,{once:true}));applyRes();track=stream.getVideoTracks()[0];if(cfg.res==='max'&&!probed)setTimeout(()=>checkMax(false),1500);setTimeout(()=>{const e=$('#camres');if(e)e.textContent=src.videoWidth?`${src.videoWidth}×${src.videoHeight}`:'–'},800);
     const caps=track.getCapabilities?track.getCapabilities():{};$('#torch').disabled=!caps.torch;st.torch=false;
     $('#nocam').classList.remove('on');
   }catch(e){live=false;$('#nocamtxt').textContent='No camera access. Allow it, or film a clip.';$('#nocam').classList.add('on');}
@@ -909,7 +929,7 @@ $('#clip').onchange=e=>{const f=e.target.files[0];if(!f)return;
 if(NP&&NP.Haptics){[$('#stock'),$('#bl'),$('#torch'),$('#flip'),$('#cart')].forEach(b=>b.addEventListener('click',()=>NP.Haptics.impact({style:'MEDIUM'}).catch(()=>{})))}
 $('#flip').onclick=()=>{st.facing=st.facing==='environment'?'user':'environment';startCam()};
 $('#torch').onclick=async()=>{if(!track)return;st.torch=!st.torch;try{await track.applyConstraints({advanced:[{torch:st.torch}]})}catch(e){st.torch=false}ui()};
-let lastMm=13;$('#zoom').oninput=e=>{st.f=+e.target.value;if(NP&&NP.Haptics&&Math.abs(st.f-lastMm)>=2){lastMm=st.f;NP.Haptics.selectionChanged&&NP.Haptics.selectionChanged().catch(()=>{})}ui()};
+let lastMm=13,lastClk=13;$('#zoom').oninput=e=>{st.f=+e.target.value;if(Math.abs(st.f-lastClk)>=3){lastClk=st.f;clk('tick')}if(NP&&NP.Haptics&&Math.abs(st.f-lastMm)>=2){lastMm=st.f;NP.Haptics.selectionChanged&&NP.Haptics.selectionChanged().catch(()=>{})}ui()};
 $('#stock').onclick=()=>{st.bw=st.bw?0:1;save();ui()};
 $('#bl').onclick=()=>{st.bl=st.bl?0:1;ui()};
 $('#cart').onclick=()=>{if(st.used>0||st.segs.length)return flash('This roll has footage. Unload it first; the new length applies to an empty roll.');st.cart=st.cart===200?50:200;save();ui()};
@@ -1011,7 +1031,7 @@ function shelves(){
 }
 function panel(){
   stopPlay();$('#scanp').hidden=true;pcSize(960,720);const r=sel2&&rolls.find(x=>x.id===sel2.id);
-  $('#pnew').hidden=!!r;$('#pexp').hidden=!(r&&!isDev(r));$('#pdev').hidden=!(r&&isDev(r));
+  $('#pnew').hidden=!!r;$('#pexp').hidden=!(r&&!isDev(r));$('#pdev').hidden=!(r&&isDev(r));document.querySelector('.cab').classList.toggle('proj',!!(r&&isDev(r)));
   $('#pnew .ptxt').textContent=st.loaded?'There is still a cartridge in the camera.':'The camera is empty. Tap a fresh cartridge to load it, or pick an exposed one to double expose.';
   if(r&&!isDev(r)){$('#ename').value=r.name;$('#estat').textContent=`${r.segs.length} shot${r.segs.length===1?'':'s'} · ${(r.len/4).toFixed(1)} of ${r.cart/4} ft exposed · ${r.bw?'black & white':'colour'} · not developed`;cur=null;list=[]}
   if(r&&isDev(r)){cur=r;list=r.segs.slice().sort((a,b)=>a.start-b.start);$('#empty').hidden=!!list.length;$('#rname').value=r.name;
@@ -1049,7 +1069,7 @@ function renderCarts(){$('#fcarts').innerHTML=STOCKS.map(k=>`<button type="butto
 renderCarts();
 $('#fcarts').onclick=e=>{const b=e.target.closest('[data-st]');if(!b)return;
   if(st.loaded)return $('#msg').textContent='Unload the camera first.';
-  const k=stockOf(b.dataset.st);b.classList.add('go');tick();const a=audio();if(a){const c=rattle(a,a.destination,.04);setTimeout(()=>c.stop(),140)}
+  const k=stockOf(b.dataset.st);b.classList.add('go');tick();setTimeout(()=>clk('clunk'),380);
   setTimeout(()=>{Object.assign(st,{loaded:true,dxOnly:false,rid:null,rname:null,cart:k.len,pos:0,used:0,segs:[],bw:k.bw,stock:k.id});save();closeCloset();flash(`${k.iso} ${k.name}, ${k.len/4} ft loaded.`);b.classList.remove('go')},430)};
 $('#loaddx').onclick=()=>{const r=sel2&&rolls.find(x=>x.id===sel2.id);if(!r)return;if(st.loaded)return $('#msg').textContent='Unload the camera first.';
   Object.assign(st,{loaded:true,dxOnly:true,rid:r.id,rname:r.name,cart:r.cart,used:r.len,pos:0,segs:r.segs,bw:r.bw,stock:r.stock||null});rolls=rolls.filter(x=>x!==r);saveRolls();save();tick();closeCloset();
@@ -1077,7 +1097,7 @@ function fit(){const fr=$('#fullp').getBoundingClientRect(),W=fr.width||innerWid
   const t=parseFloat(ps.paddingTop)||0,b=parseFloat(ps.paddingBottom)||0;const root=document.documentElement;
   const s1=W/400;root.style.setProperty('--s',s1.toFixed(5));root.style.setProperty('--dh',(H/s1).toFixed(1)+'px');
   root.style.setProperty('--sat',(t/s1).toFixed(1)+'px');root.style.setProperty('--sab',(b/s1).toFixed(1)+'px');
-  root.style.setProperty('--es',Math.min(W/400,(H*.5)/1000).toFixed(4));
+  {const b3=document.querySelector('.base3');if(b3&&!document.body.classList.contains('editmode'))root.style.setProperty('--sheeth',Math.round(b3.getBoundingClientRect().height)+'px')}root.style.setProperty('--es',Math.min(W/400,(H*.5)/1000).toFixed(4));
   const dh=H/s1;root.classList.toggle('cmp',dh<790);root.style.setProperty('--eyeh',Math.round(Math.max(120,Math.min(240,dh*(dh<800?.18:.2))))+'px');}
 addEventListener('resize',fit);if(window.visualViewport)visualViewport.addEventListener('resize',fit);
 $('#music').onchange=e=>{$('#tracklab').hidden=e.target.value!=='file'};
@@ -1150,6 +1170,23 @@ function applyCustom(){cam.dataset.finish=custom.fin;$('#vf').dataset.aid=custom
   document.querySelectorAll('#aids button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.aid===custom.aid));
   document.querySelectorAll('#units button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.u===custom.u));renderStk();ui()}
 function tick(){if(cfg.haptics&&NP&&NP.Haptics)NP.Haptics.impact({style:'LIGHT'}).catch(()=>{})}
+/* ---------- metallic clicks ---------- */
+let _clkBuf=null;
+function clk(kind){if(!cfg.sound)return;const a=audio();if(!a)return;const t=a.currentTime;
+  const P={tick:[5200,.05,.012,0,0],toggle:[3400,.11,.03,2400,.06],lever:[2300,.15,.05,1500,.1],press:[3000,.08,.025,1900,.04],release:[3800,.06,.02,0,0],clunk:[1300,.18,.07,700,.12]}[kind]||[3400,.1,.03,2400,.05];
+  const [fq,vol,len,ping,pv]=P;
+  if(!_clkBuf){_clkBuf=a.createBuffer(1,Math.floor(a.sampleRate*.08),a.sampleRate);const d=_clkBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3)}
+  const n=a.createBufferSource();n.buffer=_clkBuf;n.playbackRate.value=.85+Math.random()*.3;
+  const f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=fq*(.95+Math.random()*.1);f.Q.value=3.5;
+  const g=a.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0005,t+len);
+  n.connect(f);f.connect(g);g.connect(a.destination);n.start(t);n.stop(t+len+.02);
+  if(ping){[1,2.76].forEach((m,i)=>{const o=a.createOscillator(),og=a.createGain();o.type='sine';o.frequency.value=ping*m;
+    og.gain.setValueAtTime(pv/(i+1),t+.004);og.gain.exponentialRampToValueAtTime(.0003,t+.06+len*1.5);o.connect(og);og.connect(a.destination);o.start(t);o.stop(t+.1+len*1.5)})}
+  if(kind==='lever'||kind==='clunk')setTimeout(()=>clk('release'),kind==='clunk'?120:70)}
+cam.addEventListener('pointerdown',e=>{if(cam.classList.contains('editing'))return;const b=e.target.closest('.tg,.dial,.pbtn,.svc,.run,.slot,.fwin');if(!b||b.disabled)return;
+  clk(b.classList.contains('slot')?'lever':b.classList.contains('run')||b.classList.contains('pbtn')?'press':b.classList.contains('dial')?'lever':'toggle')},true);
+cam.addEventListener('pointerup',e=>{const b=e.target.closest('.run,.pbtn');if(b)clk('release')},true);
+
 function addStk(s){const r=cam.getBoundingClientRect();const vy=(innerHeight*.28-r.top)/r.height*100;s.x=18+Math.random()*64;s.y=15+Math.random()*70;s.r=Math.round(Math.random()*16-8);custom.stk.push(s);sel=custom.stk.length-1;saveCustom();renderStk();tick()}
 $('#fins').innerHTML=FIN.map(f=>`<button type="button" data-f="${f[0]}"><b style="background:${f[2]}"></b>${f[1]}</button>`).join('');
 $('#stkgrid').innerHTML=Object.keys(STK).map(k=>`<button type="button" data-k="${k}" aria-label="${k} sticker">${STK[k]}</button>`).join('')+`<label>Your image<input type="file" id="stkimg" accept="image/*" hidden></label>`;
@@ -1200,7 +1237,7 @@ $('#speed').onclick=()=>{if(rec)return flash('Let go of Run before changing spee
  key.addEventListener('pointerdown',e=>{if(rec)return;e.preventDefault();key.setPointerCapture(e.pointerId);kp={a:ang(e)};audio()});
  key.addEventListener('pointermove',e=>{if(!kp)return;let a=ang(e),d=a-kp.a;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;kp.a=a;
    const np=Math.min(st.used,Math.max(0,st.pos+d/(2*Math.PI)*8));
-   if(np!==st.pos){kAng+=d*180/Math.PI;key.style.transform=`rotate(${kAng.toFixed(1)}deg)`;st.pos=np;kAcc+=Math.abs(d);if(kAcc>.5){kAcc=0;tick()}
+   if(np!==st.pos){kAng+=d*180/Math.PI;key.style.transform=`rotate(${kAng.toFixed(1)}deg)`;st.pos=np;kAcc+=Math.abs(d);if(kAcc>.5){kAcc=0;tick();clk('tick')}
      if(!windSnd){const ac=audio();if(ac)windSnd=rattle(ac,ac.destination,.04)}ui();const n=performance.now();if(n-lastTk>120){lastTk=n;ghostShow()}}
    else if(d&&(st.pos<=0||st.pos>=st.used)){if(performance.now()-lastTk>800){lastTk=performance.now();flash(st.pos<=0?'Start of the roll.':'You can only wind forward over film you already shot.')}}});
  const kEnd=()=>{if(!kp)return;kp=null;if(windSnd&&!wind){windSnd.stop();windSnd=null}save();ui();ghostShow()};
