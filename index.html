@@ -263,7 +263,84 @@ body.editmode{padding-bottom:52vh}
 .leap .kp1{fill:#000;opacity:.45}
 .leap .logo2{text-shadow:0 1px 0 #ffffff30,1px 2px 3px #000}
 .leap .dial{box-shadow:inset 0 -3px 5px #0006,inset 0 2px 2px #fff,0 0 0 4px #111,0 3px 6px #000}
+/* ---------- fit to screen, rugged materials ---------- */
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{position:fixed;inset:0;padding:0!important;display:block!important;touch-action:manipulation}
+.probe{position:fixed;left:0;top:0;width:0;height:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);visibility:hidden;pointer-events:none}
+.stage{position:absolute;left:50%;top:var(--top,50%);width:400px;transform:translate(-50%,-50%) scale(var(--s,1));transform-origin:50% 50%}
+body.editmode{padding-bottom:0!important}
+body.editmode #stage{top:var(--etop,26%)}
+.cam{--peb:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.42' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='3.2'%3E%3CfeDistantLight azimuth='235' elevation='48'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23f)'/%3E%3C/svg%3E");
+ --scr:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .9' numOctaves='2' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 3 -1.9'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23f)'/%3E%3C/svg%3E");max-width:400px;width:400px}
+.lea,.leap{background:var(--peb),radial-gradient(120% 90% at 30% 20%,#3a3532,#181614 70%)!important;background-size:160px,auto!important;background-blend-mode:multiply,normal!important}
+.alu,.base3{background:var(--scr),var(--brush),linear-gradient(180deg,#f2f3f3 0%,#c9cccd 18%,#e4e6e6 40%,#b4b7b9 72%,#d1d3d4 88%,#8e9194 100%)!important;background-blend-mode:soft-light,soft-light,normal!important}
+.eye{background:var(--scr),linear-gradient(160deg,#f4f4f2,#a7aaac 45%,#e3e4e4 60%,#7d8083)!important;background-blend-mode:soft-light,normal!important}
+.run,.knob,.dial{filter:contrast(1.05)}
+.run{background:var(--scr),linear-gradient(90deg,#7d8083,#fbfbf9 40%,#c9ccce 60%,#6e7174)!important;background-blend-mode:soft-light,normal!important}
+.base3{position:relative;border-radius:10px 10px 30px 30px;margin-top:-6px;padding:14px 16px 16px;display:flex;flex-direction:column;gap:12px;box-shadow:inset 0 2px 0 #fff,inset 0 -4px 8px #0006,0 6px 12px #0008}
+.base3 .eng{color:#2b2c2d;text-shadow:0 1px 0 #ffffffb0}
+.b3row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cw3{flex:1;height:44px}
+.cart.none{background:repeating-linear-gradient(45deg,#1b1a19 0 6px,#232120 6px 12px)!important;color:#8a8478}
+.cart.none span:last-child{color:#8a8478}
+.unl{display:flex;align-items:center;gap:6px}
+.slot{position:relative;width:96px;height:30px;border-radius:15px;border:0;padding:0;background:linear-gradient(#1a1918,#3a3735);box-shadow:inset 0 3px 5px #000,0 1px 0 #ffffffa0;cursor:pointer}
+.ulev{position:absolute;top:-6px;left:4px;width:40px;height:42px;border-radius:8px;background:var(--scr),repeating-linear-gradient(90deg,#6f7275 0 2px,#e9eaea 2px 4px,#a5a8ab 4px 6px);background-blend-mode:soft-light,normal;box-shadow:0 4px 6px #000a,inset 0 1px 0 #fff;transition:left .35s cubic-bezier(.5,0,.3,1)}
+.ulev::after{content:"";position:absolute;left:50%;top:6px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#c4281f;box-shadow:inset 0 1px 1px #0006}
+.slot.open .ulev{left:52px}
+.b3s{padding:0 4px}
+.pbtn{width:34px;height:34px;border-radius:50%;border:0;padding:0;background:radial-gradient(circle,#2a2826 0 40%,transparent 42%),repeating-conic-gradient(#6f7275 0 6deg,#e9eaea 6deg 12deg);box-shadow:0 3px 5px #0009,inset 0 0 0 2px #5a5d60;cursor:pointer}
+.pbtn:active{transform:translateY(2px)}
+.tgh{flex-direction:row!important;gap:6px!important}
+.tgh .sock{transform:rotate(90deg)}
+.svc{display:flex;align-items:center;gap:6px;background:none;border:0;padding:0;min-height:44px;cursor:pointer}
+.svc i{width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff,#a8abae 50%,#5d6063);box-shadow:inset 0 -2px 2px #0007,0 2px 3px #0008;position:relative}
+.svc i::after{content:"";position:absolute;left:5px;right:5px;top:12px;height:3px;background:#3a3c3e;border-radius:2px;transform:rotate(-35deg)}
+.hint{position:relative;margin:10px 4px 0!important;text-align:center;font-size:13px;line-height:1.3;color:#a79f90!important;min-height:34px}
+/* closet */
+.reel{overflow:hidden!important;padding:0!important}
+.cab{width:400px;border-radius:22px;padding:14px 14px 16px;background:var(--peb2,none),linear-gradient(90deg,#3b2414,#5a3720 8%,#6b4428 50%,#5a3720 92%,#3b2414);box-shadow:inset 0 0 0 4px #2a180c,inset 0 10px 22px #000a,0 12px 30px #000c;display:flex;flex-direction:column;gap:10px;color:#f1dfc2}
+.ctop3{display:flex;justify-content:space-between;align-items:center}
+.ctop3 h2{margin:0;font:400 34px/1 Yellowtail,cursive;color:#f1dfc2;text-shadow:0 2px 2px #000}
+.shelf3{border-radius:8px;background:linear-gradient(#24150a,#1a0f07);box-shadow:inset 0 6px 14px #000;padding:8px 0 0;position:relative}
+.slab{display:block;padding:0 12px;font-size:10px!important}
+.srow3{position:relative;display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:16px 12px 26px;min-height:132px;align-items:flex-end;scrollbar-width:none}
+.srow3::-webkit-scrollbar{display:none}
+.shelf3::after{content:"";position:absolute;left:0;right:0;bottom:0;height:20px;border-radius:0 0 8px 8px;background:linear-gradient(#8a5a35,#5e3a1f 40%,#3a2210);box-shadow:inset 0 2px 0 #b07a4e;pointer-events:none}
+.srow3 .can{flex:0 0 96px;width:96px;scroll-snap-align:start}
+.srow3 .none3{color:#d9c3a0;font-size:13px;align-self:center;padding:0 4px 10px}
+.ctg{flex:0 0 86px;height:96px;scroll-snap-align:start;position:relative;border:0;padding:0;border-radius:6px 6px 4px 4px;background:linear-gradient(#3a3836,#222120);box-shadow:0 8px 10px #000b,inset 0 1px 0 #ffffff30;clip-path:polygon(0 0,100% 0,100% 72%,86% 72%,86% 100%,0 100%);transition:transform .15s;cursor:pointer}
+.ctg .lb{position:absolute;left:6px;right:6px;top:6px;height:44px;border-radius:2px;background:linear-gradient(90deg,#f1e6c8 0 64%,#e0562a 64% 82%,#2a2522 82%);display:flex;flex-direction:column;justify-content:center;padding:0 6px;color:#2a2522;text-align:left}
+.ctg.bw .lb{background:linear-gradient(90deg,#e9e6df 0 64%,#6b6b6b 64% 82%,#1c1c1c 82%)}
+.ctg .lb b{font:400 15px/1 Yellowtail,cursive;max-width:62%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctg .lb small{font:600 8px 'Archivo Narrow',sans-serif;max-width:62%;white-space:nowrap;overflow:hidden}
+.ctg .fw2{position:absolute;left:10px;bottom:10px;width:40px;height:14px;border-radius:2px;background:#0c0b0a;box-shadow:inset 0 1px 2px #000}
+.ctg .ex{position:absolute;left:6px;right:20px;bottom:30px;font:800 8px 'Archivo',sans-serif;letter-spacing:.14em;color:#e9e1cf;text-align:center}
+.ctg.on,.can.on{transform:translateY(-6px)}
+.ctg.nbox{background:linear-gradient(#e9dcbc,#cdb98f);clip-path:none;border-radius:4px}
+.ctg.nbox .lb{background:linear-gradient(90deg,#fff7e2 0 64%,#e0562a 64% 82%,#d6a33a 82%)}
+.ctg.nbox .ex{color:#5a4a2a}
+.ctg.nbox .lb b,.ctg.nbox .lb small{max-width:100%}
+.ctg.nbox .lb{background:linear-gradient(90deg,#fff7e2 0 78%,#e0562a 78% 90%,#d6a33a 90%)}
+.ctg.nbox .fw2{background:#b8a477;box-shadow:inset 0 1px 2px #0004}
+.ctg.on{box-shadow:0 0 0 3px var(--acc),0 14px 16px #000c}
+.panel3{border-radius:12px;padding:12px;background:#120c08;box-shadow:inset 0 3px 10px #000;display:flex;flex-direction:column;gap:10px;min-height:150px}
+.panel3 .screen{aspect-ratio:4/3;max-height:250px;align-self:center;width:100%}
+.ptxt{margin:0;font-size:14px;color:#d9c3a0}
+.row3{display:flex;gap:8px;flex-wrap:wrap}
+.rbtn{flex:1 1 0;min-height:44px;border-radius:10px;border:0;padding:0 10px;font:700 13px 'Archivo Narrow',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#2b2c2d;background:var(--scr2,none),linear-gradient(#f6f6f4,#b9bcbe 55%,#8f9295);box-shadow:0 3px 0 #2a2826,0 4px 6px #000a,inset 0 1px 0 #fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;text-shadow:0 1px 0 #fff9}
+.rbtn.red{background:linear-gradient(#e4533f,#a51d13 60%,#7c140d);color:#fff;text-shadow:0 -1px 0 #0007;box-shadow:0 3px 0 #4d0b07,0 4px 6px #000a,inset 0 1px 0 #ffffff66}
+.rbtn.dk{background:linear-gradient(#3a3633,#1b1918);color:#e9e1cf;text-shadow:none}
+.rbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #2a2826,inset 0 1px 3px #0006}
+.rbtn:disabled{opacity:.45}
+.ctop3 .rbtn{flex:none;min-width:90px}
+.panel3 select{flex:1 1 0;font:inherit;font-size:15px;min-height:44px;border-radius:10px;padding:0 8px;background:#2b2724;color:#efe7d6;border:0}
+.panel3 .rname{font-size:20px;min-height:40px}
+.rstat{font-size:13px;color:#b7ad9b}
+.msg{min-height:18px;font-size:13px;color:#ffb08f}
 </style>
+<div class="probe" id="probe"></div>
+<div class="stage" id="stage">
 <main class="cam" id="cam">
   <div class="rbody hm">
     <div class="hump">
@@ -321,21 +398,25 @@ body.editmode{padding-bottom:52vh}
     </div>
     </div>
   </div>
-  <div class="base2 alu">
-    <div class="cw"><div class="cart" id="cartlbl"><span id="stockb">Colour reversal</span><span id="cartft">50 ft</span></div></div>
-    <div class="dbt">
-      <button class="chrome red" id="dev" type="button">Develop</button>
-      <button class="chrome" id="reelbtn" type="button">Rolls</button>
-      <button class="chrome icon" id="flip" type="button" aria-label="Switch front or back camera"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+  <div class="base3 alu">
+    <span class="screw" style="left:10px;top:10px"></span><span class="screw" style="right:10px;top:10px;--r:-30deg"></span>
+    <div class="b3row">
+      <div class="cw cw3"><div class="cart" id="cartlbl"><span id="stockb">Colour reversal</span><span id="cartft">50 ft</span></div></div>
+      <div class="unl">
+        <span class="eng">Lock</span>
+        <button class="slot" id="unload" type="button" aria-label="Unload lever: open the cartridge door and go to the film closet"><i class="ulev"></i></button>
+        <span class="eng">Unload</span>
+      </div>
     </div>
-    <div class="dbt">
-      <button class="chrome" id="rw" type="button" aria-label="Hold to wind film back">Back</button>
-      <button class="chrome" id="ff" type="button" aria-label="Hold to wind film forward">Wind</button>
+    <div class="b3row b3s">
+      <div class="batt"><button class="pbtn" id="batt" type="button" aria-label="Battery check"></button><span class="eng">Batt</span><i id="battled"></i></div>
+      <button class="tg tgh" id="flip" type="button" aria-pressed="false" aria-label="Switch between rear and front camera"><span class="eng off">Rear</span><span class="sock"><span class="nut"></span><span class="bat"></span></span><span class="eng on">Front</span></button>
+      <button class="svc" id="custom" type="button" aria-label="Customize the camera"><i></i><span class="eng">Service</span></button>
     </div>
-    <div class="b3"><div class="batt"><button class="mini" id="batt" type="button">Batt test</button><i id="battled"></i></div><button class="mini" id="custom" type="button">Customize</button></div>
   </div>
-  <p class="hint" id="hint">Hold Run to film. You only see your footage once the roll is developed.</p>
+  <p class="hint" id="hint">Hold Run to film.</p>
 </main>
+</div>
 
 <section class="sheet" id="sheet" aria-label="Customize camera">
   <div class="sh1"><h2>Customize<small>Finish · stickers · labels · viewfinder</small></h2><button id="done" type="button">Done</button></div>
@@ -421,30 +502,40 @@ body.editmode{padding-bottom:52vh}
 .dlg p{margin:0 0 16px}
 .dlg .row button.dk{background:#16130f}
 </style>
-<section class="reel" id="reel" aria-label="Developed reel">
-  <div class="rin">
-    <div class="rtop"><h2>Your rolls</h2><button id="back" type="button">Back to camera</button></div>
-    <div class="closet">
-      <div class="ctop"><span class="cn" id="ccount">Film closet</span><span class="cnav"><button type="button" id="cup" aria-label="Scroll the closet up">Up</button><button type="button" id="cdn" aria-label="Scroll the closet down">Down</button></span></div>
-      <div class="shelf" id="shelf" tabindex="0" aria-label="Film closet, your developed rolls"></div>
+<section class="reel" id="reel" aria-label="Film closet">
+  <div class="stage" id="stage2">
+  <div class="cab">
+    <div class="ctop3"><h2>Film closet</h2><button class="rbtn" id="back" type="button">Close</button></div>
+    <div class="shelf3"><div class="slab eng w">Exposed · not developed</div><div class="srow3" id="rowExp"></div></div>
+    <div class="shelf3"><div class="slab eng w">Developed</div><div class="srow3" id="rowDev"></div></div>
+    <div class="panel3" id="panel">
+      <div class="pnew" id="pnew">
+        <p class="ptxt">The camera is empty. Load a fresh roll, or pick an exposed cartridge to double expose it.</p>
+        <div class="row3"><button class="rbtn red" type="button" data-len="200">Load fresh 50 ft</button><button class="rbtn" type="button" data-len="50">Load fresh 12.5 ft</button></div>
+      </div>
+      <div class="pexp" id="pexp" hidden>
+        <input class="rname" id="ename" maxlength="40" aria-label="Cartridge name">
+        <div class="rstat" id="estat"></div>
+        <div class="row3"><button class="rbtn" id="loaddx" type="button">Load for double exposure</button><button class="rbtn red" id="develop" type="button">Develop</button></div>
+        <div class="row3"><button class="rbtn dk" id="discard" type="button">Throw away</button></div>
+      </div>
+      <div class="pdev" id="pdev" hidden>
+        <div class="screen"><video id="pv" playsinline></video><div class="empty" id="empty">No footage.</div></div>
+        <input class="rname" id="rname" maxlength="40" aria-label="Roll name">
+        <div class="rstat" id="rstat"></div>
+        <div class="row3">
+          <button class="rbtn red" id="play" type="button">Play reel</button>
+          <select id="music" aria-label="Soundtrack"><option value="rattle">Projector rattle</option><option value="none">Silent</option><option value="file">Your own track…</option></select>
+          <label class="rbtn" id="tracklab" hidden>Pick track<input type="file" id="track" accept="audio/*" hidden></label>
+        </div>
+        <div class="row3"><button class="rbtn" id="export" type="button">Export reel</button><button class="rbtn dk" id="delroll" type="button">Delete roll</button></div>
+      </div>
+      <div class="msg" id="msg"></div>
     </div>
-    <div class="screen"><video id="pv" playsinline></video><div class="empty" id="empty">No roll selected.</div></div>
-    <div id="rcontrols" hidden>
-    <input class="rname" id="rname" maxlength="40" aria-label="Roll name">
-    <div class="rstat n" id="rstat"></div>
-    <div class="row">
-      <button class="acc" id="play" type="button">Play reel</button>
-      <select id="music" aria-label="Soundtrack"><option value="rattle">Projector rattle</option><option value="none">Silent</option><option value="file">Your own track…</option></select>
-      <label class="btn" id="tracklab" hidden>Pick track<input type="file" id="track" accept="audio/*" hidden></label>
-    </div>
-    <div class="row">
-      <button id="export" type="button">Export reel</button>
-      <button class="dk" id="delroll" type="button">Delete roll</button>
-    </div>
-    </div>
-    <div class="msg" id="msg"></div>
+  </div>
   </div>
 </section>
+
 <div class="ov" id="labov"><div class="lab"><h2 id="labh">At the lab</h2><p id="labp">Processing your roll…</p><div class="bar"><div id="labbar"></div></div></div></div>
 <div class="ov" id="dlgov"><div class="dlg"><p id="dlgt"></p><div class="row"><button class="dk" id="dlgy" type="button">Yes</button><button id="dlgn" type="button">Cancel</button></div></div></div>
 
@@ -453,12 +544,12 @@ body.editmode{padding-bottom:52vh}
 const $=s=>document.querySelector(s);
 const NP=(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())?window.Capacitor.Plugins:null;
 const src=$('#src'),cam=$('#cam');
-const st={f:13,bw:0,bl:0,torch:false,facing:'environment',cart:200,pos:0,used:0,segs:[]};
+const st={f:13,bw:0,bl:0,torch:false,facing:'environment',cart:200,pos:0,used:0,segs:[],loaded:true,dxOnly:false,rid:null,rname:null};
 let stream=null,track=null,live=false,fileSrc=false,rec=false,mr=null,chunks=[],lastTick=0,actx=null,motor=null;
 
 /* ---------- storage ---------- */
 const DB=new Promise(r=>{try{const q=indexedDB.open('harberts8',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});
-async function save(){const d=await DB;if(!d)return;try{d.transaction('kv','readwrite').objectStore('kv').put({cart:st.cart,pos:st.pos,used:st.used,segs:st.segs,bw:st.bw,slow:st.slow||0},'roll')}catch(e){}}
+async function save(){const d=await DB;if(!d)return;try{d.transaction('kv','readwrite').objectStore('kv').put({cart:st.cart,pos:st.pos,used:st.used,segs:st.segs,bw:st.bw,slow:st.slow||0,loaded:st.loaded,dxOnly:st.dxOnly,rid:st.rid,rname:st.rname},'roll')}catch(e){}}
 async function load(){const d=await DB;if(!d)return null;return new Promise(r=>{try{const q=d.transaction('kv').objectStore('kv').get('roll');q.onsuccess=()=>r(q.result||null);q.onerror=()=>r(null)}catch(e){r(null)}})}
 
 /* ---------- film shader ---------- */
@@ -527,7 +618,7 @@ function draw(now){
 }
 let lastF=0;
 function loop(now){requestAnimationFrame(loop);meter(now);
-  if(rec){st.pos+=Math.min((now-lastTick)/1000,.25)*(st.slow?3:1);lastTick=now;if(st.pos>=st.cart){st.pos=st.cart;st.used=st.cart;stopRec();}st.used=Math.max(st.used,st.pos);ghostSync();ui();}
+  if(rec){const pn=performance.now();st.pos+=Math.min(Math.max(0,pn-lastTick)/1000,.25)*(st.slow?3:1);lastTick=pn;if(st.pos>=lim()){st.pos=lim();stopRec();}st.used=Math.max(st.used,st.pos);ghostSync();ui();}
   else if(wind){const dt=Math.min((now-lastTick)/1000,.1);lastTick=now;const np=Math.min(st.used,Math.max(0,st.pos+wind*dt*5));if(np!==st.pos){st.pos=np;ui();if(now-lastGS>120){lastGS=now;ghostShow()}}else stopWind()}
   if(now-lastF<1000/(rec&&st.slow?54:18)-2)return;lastF=now;if(rec&&src.readyState>=2)draw(now);}
 requestAnimationFrame(loop);
@@ -556,7 +647,7 @@ $('#torch').onclick=async()=>{if(!track)return;st.torch=!st.torch;try{await trac
 let lastMm=13;$('#zoom').oninput=e=>{st.f=+e.target.value;if(NP&&NP.Haptics&&Math.abs(st.f-lastMm)>=2){lastMm=st.f;NP.Haptics.selectionChanged&&NP.Haptics.selectionChanged().catch(()=>{})}ui()};
 $('#stock').onclick=()=>{st.bw=st.bw?0:1;save();ui()};
 $('#bl').onclick=()=>{st.bl=st.bl?0:1;ui()};
-$('#cart').onclick=()=>{if(st.used>0||st.segs.length)return flash('Develop this roll first. The new length applies to an empty roll.');st.cart=st.cart===200?50:200;save();ui()};
+$('#cart').onclick=()=>{if(st.used>0||st.segs.length)return flash('This roll has footage. Unload it first; the new length applies to an empty roll.');st.cart=st.cart===200?50:200;save();ui()};
 
 /* ---------- motor sound + haptics ---------- */
 function audio(){if(!actx){try{actx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(actx&&actx.state==='suspended')actx.resume();return actx}
@@ -572,19 +663,21 @@ function buzz(on){if(NP&&NP.Haptics){clearInterval(hapT);hapT=null;if(on){NP.Hap
 
 /* ---------- recording ---------- */
 const MIME=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m))||'';
-let cvStream=null;
+let cvStream=null,lastRec=null;
+const lim=()=>st.dxOnly?st.used:st.cart;
 function startRec(){
   if(rec||wind||cam.classList.contains('editing'))return;
   if(!live&&!fileSrc)return flash('Switch the camera on, or load a clip first.');
-  if(st.pos>=st.cart)return flash('End of the roll. Wind back for a double exposure, or develop it.');
+  if(!st.loaded)return flash('No film loaded. Slide the unload lever to open the film closet.');
+  if(st.pos>=lim()-.05)return flash(st.dxOnly?'End of the exposed film. This cartridge can only be double exposed: turn the key back.':'End of the roll. Turn the key back for a double exposure, or slide the unload lever.');
   if(!window.MediaRecorder)return flash('This browser cannot record video.');
   if(fileSrc)src.play().catch(()=>{});
   draw(performance.now());
-  cvStream=cvStream||cv.captureStream();chunks=[];
+  if(cvStream)cvStream.getTracks().forEach(t=>t.stop());cvStream=cv.captureStream(st.slow?54:30);const ch=[];
   try{mr=new MediaRecorder(cvStream,MIME?{mimeType:MIME,videoBitsPerSecond:8e6}:{})}catch(e){return flash('Recording failed to start.')}
-  const m=mr;m.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+  const m=mr;lastRec=m;m.done=new Promise(res=>m._res=res);m.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
   m.p0=st.pos;m.k=st.slow?3:1;recK=m.k;recBase=st.segs.slice();gSeg=null;
-  m.onstop=()=>{const b=new Blob(chunks,{type:m.mimeType||MIME||'video/webm'});const d=(m.p1||st.pos)-m.p0;if(b.size>1000&&d>.05){st.segs=insertSeg(st.segs,{blob:b,start:m.p0,dur:d,inPt:0,k:m.k});save()}ui();ghostShow()};
+  m.onstop=()=>{const b=new Blob(ch,{type:m.mimeType||MIME||'video/webm'});const d=(m.p1||st.pos)-m.p0;if(b.size>200&&d>.05){st.segs=insertSeg(st.segs,{blob:b,start:m.p0,dur:d,inPt:0,k:m.k});save()}ui();ghostShow();m._res()};
   m.start(250);rec=true;lastTick=performance.now();motorOn(true);buzz(true);cam.classList.add('recon');ui();
 }
 function stopRec(){if(!rec)return;rec=false;mr.p1=st.pos;gSeg=null;ghost.pause();try{mr.stop()}catch(e){}if(fileSrc)src.pause();motorOn(false);buzz(false);cam.classList.remove('recon');save();ui()}
@@ -592,7 +685,7 @@ const rb=$('#recbtn');
 rb.addEventListener('pointerdown',e=>{e.preventDefault();rb.setPointerCapture(e.pointerId);audio();startRec()});
 ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>rb.addEventListener(ev,stopRec));
 rb.addEventListener('contextmenu',e=>e.preventDefault());
-document.addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat&&!$('#reel').classList.contains('on')&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();audio();startRec()}});
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat&&!$('#reel').classList.contains('on')&&!cam.classList.contains('editing')&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();audio();startRec()}});
 document.addEventListener('keyup',e=>{if(e.code==='Space')stopRec()});
 
 /* ---------- film segments, double exposure, backwind ---------- */
@@ -609,10 +702,7 @@ function ghostTo(seg,p){const u=bu(seg.blob),t=seg.inPt+(p-seg.start)/(seg.k||1)
   if(ghost.dataset.u!==u){ghost.dataset.u=u;ghost.src=u;ghost.onloadedmetadata=()=>{try{ghost.currentTime=t}catch(e){}}}else{try{ghost.currentTime=t}catch(e){}}}
 function ghostShow(){const s=st.pos<st.used-.05?segAt(st.segs,st.pos):null;$('#vf').classList.toggle('dx',!!s);if(s)ghostTo(s,st.pos)}
 function ghostSync(){const s=segAt(recBase,st.pos);if(s!==gSeg){gSeg=s;if(s){ghostTo(s,st.pos);ghost.play().catch(()=>{})}else ghost.pause()}$('#vf').classList.toggle('dx',!!s)}
-function startWind(d){if(rec||wind)return;if(d<0&&st.pos<=0)return flash('Already at the start of the roll.');if(d>0&&st.pos>=st.used)return flash('You can only wind forward over film you already shot.');
-  wind=d;lastTick=performance.now();const a=audio();if(a){windSnd=rattle(a,a.destination,.05)}buzz(true);$(d<0?'#rw':'#ff').classList.add('dn')}
-function stopWind(){if(!wind)return;wind=0;if(windSnd){windSnd.stop();windSnd=null}buzz(false);$('#rw').classList.remove('dn');$('#ff').classList.remove('dn');save();ui();ghostShow()}
-[['#rw',-1],['#ff',1]].forEach(([id,d])=>{const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);startWind(d)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,stopWind));b.addEventListener('contextmenu',e=>e.preventDefault())});
+function stopWind(){wind=0}
 /* ---------- ui ---------- */
 let flashT;
 function flash(t){const h=$('#hint');h.textContent=t;h.style.color='#c2410c';clearTimeout(flashT);flashT=setTimeout(()=>{h.style.color='';ui()},2600)}
@@ -624,61 +714,83 @@ function ui(){
   const ft=st.cart/4,UF=custom.u==='m'?.3048:1,un=custom.u==='m'?'m':'ft',tot=ft*UF;$('#ft').textContent=`${(st.pos/4*UF).toFixed(1)} / ${+tot.toFixed(1)} ${un}`;$('#cart').textContent=ft+' ft';$('#cartlbl').classList.toggle('exp',st.used>=st.cart);
   $('#fptr').style.left=(Math.min(st.pos/st.cart,1)*100).toFixed(2)+'%';$('#speed').setAttribute('aria-pressed',!!st.slow);
   $('#fsc').innerHTML=[0,.2,.4,.6,.8,1].map(x=>`<span style="left:${x*100}%">${+(tot*(1-x)).toFixed(tot<20?1:0)}</span>`).join('')+`<b>${un}</b>`;
-  const dx=st.pos<st.used-.05;
-  $('#loaded').textContent=dx?'Double exposure':st.pos>=st.cart?'End of roll':'Film loaded';
-  $('#led').style.background=dx?'#ffb02e':st.pos>=st.cart?'#ff5a1f':'#5ad06a';
-  if(!flashT||$('#hint').style.color==='')$('#hint').textContent=dx?`Double exposure: ${(st.used-st.pos).toFixed(0)} s of exposed film ahead. Hold Run to film over it.`:`${st.segs.length} shot${st.segs.length===1?'':'s'} on this roll · ${Math.max(0,st.cart-st.pos).toFixed(0)} s of film left · hold Back to wind back for double exposures`;
+  const dx=st.loaded&&st.pos<st.used-.05;
+  $('#flip').setAttribute('aria-pressed',st.facing==='user');
+  $('#cartlbl').classList.toggle('none',!st.loaded);
+  if(!st.loaded){$('#stockb').textContent='No cartridge';$('#cartft').textContent='Empty';$('#ft').textContent='No film';$('#fptr').style.left='0%'}
+  else if(st.dxOnly){$('#stockb').textContent=(st.rname||'Exposed roll')+' · DX';}
+  $('#loaded').textContent=!st.loaded?'No film':dx?(st.dxOnly?'Double exposure only':'Double exposure'):st.pos>=lim()-.05?(st.dxOnly?'End of exposed film':'End of roll'):'Film loaded';
+  $('#led').style.background=!st.loaded?'#6b6458':dx?'#ffb02e':st.pos>=lim()-.05?'#ff5a1f':'#5ad06a';
+  if(!flashT||$('#hint').style.color==='')$('#hint').textContent=!st.loaded?'No film loaded. Slide the unload lever to open the film closet.':st.dxOnly?`Exposed cartridge: you can only film over it. ${Math.max(0,st.used-st.pos).toFixed(0)} s of footage ahead · turn the key to wind.`:dx?`Double exposure: ${(st.used-st.pos).toFixed(0)} s of exposed film ahead. Hold Run to film over it.`:`${st.segs.length} shot${st.segs.length===1?'':'s'} · ${Math.max(0,st.cart-st.pos).toFixed(0)} s of film left · turn the key back to double expose`;
 }
 
 /* ---------- confirm dialog ---------- */
 function ask(t){return new Promise(r=>{$('#dlgt').textContent=t;$('#dlgov').classList.add('on');
   $('#dlgy').onclick=()=>{$('#dlgov').classList.remove('on');r(true)};$('#dlgn').onclick=()=>{$('#dlgov').classList.remove('on');r(false)}})}
 
-/* ---------- develop ---------- */
-let rolls=[],cur=null;
+/* ---------- cartridges, film closet, develop ---------- */
+let rolls=[],cur=null,sel2=null;
 async function saveRolls(){const d=await DB;if(!d)return;try{d.transaction('kv','readwrite').objectStore('kv').put(rolls,'rolls')}catch(e){flash('Could not save the roll on this phone.')}}
-$('#dev').onclick=async()=>{
-  if(rec||wind)return;if(!st.segs.length)return flash('Nothing on this roll yet.');
-  if(st.used<st.cart-.5&&!await ask(`Develop now with ${(st.cart-st.used).toFixed(0)} seconds of film unused? The roll goes to the lab and a fresh one is loaded.`))return;
-  develop();
-};
-function develop(){
-  stopRec();stopWind();const ov=$('#labov'),bar=$('#labbar');ov.classList.add('on');
-  const steps=[['At the lab','Sending your roll off…'],['In the tank','First developer, reversal bath…'],['Colour bath',st.bw?'Bleaching and redeveloping…':'Building up the dyes…'],['Drying','Hanging the film up to dry…'],['Splicing','Winding it onto a reel…']];
-  const T=7000,t0=performance.now();
-  (function tick(now){const k=Math.min((now-t0)/T,1);bar.style.width=k*100+'%';const s=steps[Math.min(4,Math.floor(k*5))];$('#labh').textContent=s[0];$('#labp').textContent=s[1];
-    if(k<1)return requestAnimationFrame(tick);
-    ov.classList.remove('on');
-    const roll={id:Date.now().toString(36),name:'Roll '+String(rolls.length+1).padStart(2,'0'),date:Date.now(),bw:st.bw,cart:st.cart,len:st.used,segs:st.segs};
-    rolls.unshift(roll);saveRolls();st.segs=[];st.pos=0;st.used=0;save();ui();ghostShow();openReel(roll.id)})(t0);
-}
-/* ---------- reel & roll library ---------- */
 const pv=$('#pv');let list=[],idx=0,playing=false,musicEl=new Audio(),musicNode=null,rat=null,exporting=null;
 musicEl.loop=true;
 const fmtD=t=>new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});
 const escH=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function shelf(){const sh=$('#shelf');
-  if(!rolls.length){sh.innerHTML='<div class="empty-c">No rolls in the closet yet. Shoot a roll and press Develop.</div>';$('#ccount').textContent='Film closet';navState();return}
-  const rows=[];for(let i=0;i<rolls.length;i+=3)rows.push(rolls.slice(i,i+3));
-  sh.innerHTML=rows.map(rw=>`<div class="srow">${rw.map((r,k)=>`<button type="button" class="can${cur&&r.id===cur.id?' on':''}${r.bw?' bw':''}${(rolls.indexOf(r)%2)?' c2':''}" data-id="${r.id}" aria-label="${escH(r.name)}, ${fmtD(r.date)}"><span class="tape"><b>${escH(r.name)}</b><small>${fmtD(r.date)}</small></span><span class="band"></span></button>`).join('')}</div>`).join('');
-  $('#ccount').textContent=`Film closet · ${rolls.length} roll${rolls.length===1?'':'s'}`;
-  const on=sh.querySelector('.can.on');if(on){const row=on.closest('.srow');sh.scrollTop=row.offsetTop-sh.offsetTop}navState()}
-function navState(){const sh=$('#shelf');$('#cup').disabled=sh.scrollTop<=2;$('#cdn').disabled=sh.scrollTop+sh.clientHeight>=sh.scrollHeight-2}
-$('#cup').onclick=()=>{const sh=$('#shelf');sh.scrollBy({top:-178,behavior:'smooth'})};
-$('#cdn').onclick=()=>{const sh=$('#shelf');sh.scrollBy({top:178,behavior:'smooth'})};
-$('#shelf').addEventListener('scroll',()=>navState(),{passive:true});
-$('#shelf').addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='PageDown'){e.preventDefault();$('#cdn').click()}if(e.key==='ArrowUp'||e.key==='PageUp'){e.preventDefault();$('#cup').click()}});
-function pick(id){stopPlay();cur=rolls.find(r=>r.id===id)||rolls[0]||null;list=cur?cur.segs.slice().sort((a,b)=>a.start-b.start):[];
-  $('#empty').hidden=!!list.length;$('#rcontrols').hidden=!cur;if(cur){$('#rname').value=cur.name;cueSeg(0)}shelf();stats()}
-function openReel(id){$('#reel').classList.add('on');$('#msg').textContent='';pick(id||(cur&&cur.id)||(rolls[0]&&rolls[0].id))}
-function stats(){if(!cur){$('#rstat').textContent='';return}
-  $('#rstat').textContent=`${cur.segs.length} shot${cur.segs.length===1?'':'s'} · ${(cur.len/4).toFixed(1)} ft · ${Math.round(cur.len)} s · ${cur.bw?'black & white':'colour'} · developed ${fmtD(cur.date)}`}
-function closeReel(){stopPlay();$('#reel').classList.remove('on')}
-$('#back').onclick=closeReel;$('#reelbtn').onclick=()=>openReel();
-$('#shelf').onclick=e=>{const b=e.target.closest('[data-id]');if(b&&!exporting)pick(b.dataset.id)};
-$('#rname').onchange=e=>{if(!cur)return;cur.name=e.target.value.trim().slice(0,40)||cur.name;e.target.value=cur.name;saveRolls();shelf()};
-$('#delroll').onclick=async()=>{if(!cur||exporting)return;if(!await ask(`Delete “${cur.name}” from this phone? This cannot be undone. Export it first if you want to keep it.`))return;
-  rolls=rolls.filter(r=>r!==cur);saveRolls();cur=null;pick(rolls[0]&&rolls[0].id)};
+const isDev=r=>r.state!=='exposed';
+function nextName(){return 'Roll '+String(rolls.length+1).padStart(2,'0')}
+function shelves(){
+  const ex=rolls.filter(r=>!isDev(r)),dv=rolls.filter(isDev);
+  const box=`<button type="button" class="ctg nbox${(!sel2||sel2.id==='new')?' on':''}" data-id="new" aria-label="Fresh film"><span class="lb"><b>Fresh film</b><small>New cartridge</small></span><span class="ex">UNEXPOSED</span><span class="fw2"></span></button>`;
+  $('#rowExp').innerHTML=box+(ex.length?ex.map(r=>`<button type="button" class="ctg${r.bw?' bw':''}${sel2&&sel2.id===r.id?' on':''}" data-id="${r.id}" aria-label="${escH(r.name)}, exposed, not developed"><span class="lb"><b>${escH(r.name)}</b><small>${(r.len/4).toFixed(1)} ft · ${r.bw?'B&W':'Colour'}</small></span><span class="ex">EXPOSED</span><span class="fw2"></span></button>`).join(''):'<p class="none3">No exposed cartridges yet.</p>');
+  $('#rowDev').innerHTML=dv.length?dv.map((r,i)=>`<button type="button" class="can${sel2&&sel2.id===r.id?' on':''}${r.bw?' bw':''}${i%2?' c2':''}" data-id="${r.id}" aria-label="${escH(r.name)}, developed ${fmtD(r.date)}"><span class="tape"><b>${escH(r.name)}</b><small>${fmtD(r.date)}</small></span><span class="band"></span></button>`).join(''):'<p class="none3">Nothing developed yet.</p>';
+  const on=document.querySelector('#reel .on');if(on)on.scrollIntoView({block:'nearest',inline:'center'});
+}
+function panel(){
+  stopPlay();const r=sel2&&rolls.find(x=>x.id===sel2.id);
+  $('#pnew').hidden=!!r;$('#pexp').hidden=!(r&&!isDev(r));$('#pdev').hidden=!(r&&isDev(r));
+  $('#pnew .ptxt').textContent=st.loaded?'There is still a cartridge in the camera.':'The camera is empty. Load a fresh roll, or pick an exposed cartridge to double expose it.';
+  if(r&&!isDev(r)){$('#ename').value=r.name;$('#estat').textContent=`${r.segs.length} shot${r.segs.length===1?'':'s'} · ${(r.len/4).toFixed(1)} of ${r.cart/4} ft exposed · ${r.bw?'black & white':'colour'} · not developed`;cur=null;list=[]}
+  if(r&&isDev(r)){cur=r;list=r.segs.slice().sort((a,b)=>a.start-b.start);$('#empty').hidden=!!list.length;$('#rname').value=r.name;
+    $('#rstat').textContent=`${r.segs.length} shot${r.segs.length===1?'':'s'} · ${(r.len/4).toFixed(1)} ft · ${Math.round(r.len)} s · ${r.bw?'black & white':'colour'} · developed ${fmtD(r.date)}`;if(list.length)cueSeg(0)}
+}
+function openCloset(selId){$('#reel').classList.add('on');$('#msg').textContent='';sel2=selId?{id:selId}:null;shelves();panel();fit()}
+function closeCloset(){stopPlay();$('#reel').classList.remove('on');$('#unload').classList.remove('open');ui();ghostShow()}
+$('#back').onclick=closeCloset;
+$('#rowExp').onclick=e=>{const b=e.target.closest('[data-id]');if(!b||exporting)return;sel2={id:b.dataset.id};shelves();panel();tick()};
+$('#rowDev').onclick=e=>{const b=e.target.closest('[data-id]');if(!b||exporting)return;sel2={id:b.dataset.id};shelves();panel();tick()};
+function rename(inp){const r=sel2&&rolls.find(x=>x.id===sel2.id);if(!r)return;r.name=inp.value.trim().slice(0,40)||r.name;inp.value=r.name;saveRolls();shelves()}
+$('#ename').onchange=e=>rename(e.target);$('#rname').onchange=e=>rename(e.target);
+/* unload lever */
+async function unload(){
+  if(rec)stopRec();if(lastRec&&lastRec.done)await Promise.race([lastRec.done,new Promise(r=>setTimeout(r,2500))]);const sl=$('#unload');sl.classList.add('open');tick();
+  const a=audio();if(a){const c=rattle(a,a.destination,.05);setTimeout(()=>c.stop(),180)}
+  let selId=null;
+  if(st.loaded&&st.segs.length){
+    let r=st.rid&&rolls.find(x=>x.id===st.rid);
+    const data={state:'exposed',bw:st.bw,cart:st.cart,len:st.used,segs:st.segs};
+    if(r)Object.assign(r,data);else{r={id:Date.now().toString(36),name:st.rname||nextName(),date:Date.now(),...data};rolls.unshift(r)}
+    selId=r.id;saveRolls();
+  }
+  Object.assign(st,{loaded:false,dxOnly:false,rid:null,rname:null,segs:[],pos:0,used:0});save();ui();ghostShow();
+  setTimeout(()=>openCloset(selId),420);
+}
+$('#unload').onclick=unload;
+document.querySelectorAll('#pnew [data-len]').forEach(b=>b.onclick=()=>{
+  if(st.loaded)return $('#msg').textContent='Unload the camera first.';
+  Object.assign(st,{loaded:true,dxOnly:false,rid:null,rname:null,cart:+b.dataset.len,pos:0,used:0,segs:[]});save();tick();closeCloset();flash(`Fresh ${st.cart/4} ft roll loaded.`)});
+$('#loaddx').onclick=()=>{const r=sel2&&rolls.find(x=>x.id===sel2.id);if(!r)return;if(st.loaded)return $('#msg').textContent='Unload the camera first.';
+  Object.assign(st,{loaded:true,dxOnly:true,rid:r.id,rname:r.name,cart:r.cart,used:r.len,pos:0,segs:r.segs,bw:r.bw});rolls=rolls.filter(x=>x!==r);saveRolls();save();tick();closeCloset();
+  flash('Exposed cartridge loaded at the start. You can only film over the existing footage.')};
+$('#discard').onclick=async()=>{const r=sel2&&rolls.find(x=>x.id===sel2.id);if(!r)return;if(!await ask(`Throw away “${r.name}”? The footage on it is lost.`))return;rolls=rolls.filter(x=>x!==r);saveRolls();sel2=null;shelves();panel()};
+$('#delroll').onclick=async()=>{const r=cur;if(!r||exporting)return;if(!await ask(`Delete “${r.name}” from this phone? This cannot be undone. Export it first if you want to keep it.`))return;rolls=rolls.filter(x=>x!==r);saveRolls();sel2=null;cur=null;shelves();panel()};
+$('#develop').onclick=()=>{const r=sel2&&rolls.find(x=>x.id===sel2.id);if(r)develop(r)};
+function develop(r){
+  const ov=$('#labov'),bar=$('#labbar');ov.classList.add('on');
+  const steps=[['At the lab','Sending your roll off…'],['In the tank','First developer, reversal bath…'],['Colour bath',r.bw?'Bleaching and redeveloping…':'Building up the dyes…'],['Drying','Hanging the film up to dry…'],['Splicing','Winding it onto a reel…']];
+  const T=7000,t0=performance.now();
+  (function tk(now){const k=Math.min((now-t0)/T,1);bar.style.width=k*100+'%';const s=steps[Math.min(4,Math.floor(k*5))];$('#labh').textContent=s[0];$('#labp').textContent=s[1];
+    if(k<1)return requestAnimationFrame(tk);
+    ov.classList.remove('on');r.state='developed';r.date=Date.now();saveRolls();sel2={id:r.id};shelves();panel()})(t0);
+}
 function cueSeg(i){const sg=list[i];if(!sg)return;idx=i;const u=bu(sg.blob);
   const go=()=>{try{pv.currentTime=sg.inPt;pv.playbackRate=1/(sg.k||1)}catch(e){}if(playing)pv.play().catch(()=>{})};
   if(pv.dataset.u!==u){pv.dataset.u=u;pv.src=u;pv.onloadedmetadata=go}else go()}
@@ -686,6 +798,15 @@ function segEnd(){if(!playing)return;const sg=list[idx];if(!sg)return;if(pv.curr
 pv.onplaying=()=>requestAnimationFrame(segEnd);
 pv.onended=()=>{if(!playing)return;if(idx<list.length-1)cueSeg(idx+1);else{stopPlay();if(exporting)exporting()}};
 function playFrom(i){playing=true;cueSeg(i);pv.play().catch(()=>{})}
+/* fit everything on one screen */
+function fit(){const vv=window.visualViewport,W=(vv?vv.width:innerWidth),H=(vv?vv.height:innerHeight);const ps=getComputedStyle($('#probe'));
+  const t=parseFloat(ps.paddingTop)||0,b=parseFloat(ps.paddingBottom)||0,l=parseFloat(ps.paddingLeft)||0,r=parseFloat(ps.paddingRight)||0;
+  const aw=W-l-r-12,ah=H-t-b-12;const root=document.documentElement;
+  const c=$('#stage'),ch=c.offsetHeight||900,ed=cam.classList.contains('editing');
+  const avail=ed?H*.5-t-8:ah;const s1=Math.min(aw/400,avail/ch);root.style.setProperty('--s',s1.toFixed(4));
+  root.style.setProperty('--top',(t+ (ed?avail/2+4:ah/2+6))+'px');root.style.setProperty('--etop',(t+avail/2+4)+'px');
+  const c2=$('#stage2');if(c2){const h2=c2.offsetHeight||800;c2.style.setProperty('--s',Math.min(aw/400,ah/h2).toFixed(4));c2.style.top=(t+ah/2+6)+'px'}}
+addEventListener('resize',fit);if(window.visualViewport)visualViewport.addEventListener('resize',fit);
 $('#music').onchange=e=>{$('#tracklab').hidden=e.target.value!=='file'};
 $('#track').onchange=e=>{const f=e.target.files[0];if(f){musicEl.src=URL.createObjectURL(f);$('#msg').textContent='Track loaded: '+f.name}};
 function soundOn(out){const a=audio();if(!a)return;const m=$('#music').value;
@@ -754,7 +875,7 @@ function applyCustom(){cam.dataset.finish=custom.fin;$('#vf').dataset.aid=custom
   document.querySelectorAll('#aids button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.aid===custom.aid));
   document.querySelectorAll('#units button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.u===custom.u));renderStk();ui()}
 function tick(){if(NP&&NP.Haptics)NP.Haptics.impact({style:'LIGHT'}).catch(()=>{})}
-function addStk(s){const r=cam.getBoundingClientRect();const vy=(innerHeight*.28-r.top)/r.height*100;s.x=18+Math.random()*64;s.y=Math.min(92,Math.max(6,vy+(Math.random()*24-12)));s.r=Math.round(Math.random()*16-8);custom.stk.push(s);sel=custom.stk.length-1;saveCustom();renderStk();tick()}
+function addStk(s){const r=cam.getBoundingClientRect();const vy=(innerHeight*.28-r.top)/r.height*100;s.x=18+Math.random()*64;s.y=15+Math.random()*70;s.r=Math.round(Math.random()*16-8);custom.stk.push(s);sel=custom.stk.length-1;saveCustom();renderStk();tick()}
 $('#fins').innerHTML=FIN.map(f=>`<button type="button" data-f="${f[0]}"><b style="background:${f[2]}"></b>${f[1]}</button>`).join('');
 $('#stkgrid').innerHTML=Object.keys(STK).map(k=>`<button type="button" data-k="${k}" aria-label="${k} sticker">${STK[k]}</button>`).join('')+`<label>Your image<input type="file" id="stkimg" accept="image/*" hidden></label>`;
 $('#fins').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;custom.fin=b.dataset.f;saveCustom();applyCustom();tick()};
@@ -770,8 +891,8 @@ $('#tool').onclick=e=>{const b=e.target.closest('[data-t]');if(!b||sel<0)return;
   if(t==='bigger')s.w=Math.min(90,s.w*1.15);if(t==='smaller')s.w=Math.max(5,s.w/1.15);if(t==='left')s.r-=15;if(t==='right')s.r+=15;
   if(t==='front'){custom.stk.splice(sel,1);custom.stk.push(s);sel=custom.stk.length-1}if(t==='del'){custom.stk.splice(sel,1);sel=-1}
   saveCustom();renderStk();tick()};
-function openCustom(){stopRec();cam.classList.add('editing');document.body.classList.add('editmode');$('#sheet').classList.add('on');renderStk()}
-function closeCustom(){cam.classList.remove('editing');document.body.classList.remove('editmode');$('#sheet').classList.remove('on');sel=-1;renderStk();saveCustom()}
+function openCustom(){stopRec();cam.classList.add('editing');document.body.classList.add('editmode');$('#sheet').classList.add('on');renderStk();fit()}
+function closeCustom(){cam.classList.remove('editing');document.body.classList.remove('editmode');$('#sheet').classList.remove('on');sel=-1;renderStk();saveCustom();fit()}
 $('#custom').onclick=openCustom;$('#done').onclick=closeCustom;
 /* drag / pinch */
 const pts=new Map();let g=null;
@@ -818,7 +939,7 @@ $('#speed').onclick=()=>{if(rec)return flash('Let go of Run before changing spee
 (async()=>{const s=await load();rolls=(await kvGet('rolls'))||[];
   if(s){let segs=s.segs;if(!segs&&s.clips&&s.clips.length){const d=(s.used||s.clips.length)/s.clips.length;segs=s.clips.map((b,i)=>({blob:b,start:i*d,dur:d,inPt:0}))}
     if(s.developed&&segs&&segs.length){rolls.unshift({id:Date.now().toString(36),name:'Roll 01',date:Date.now(),bw:s.bw||0,cart:s.cart||200,len:s.used||0,segs});saveRolls();segs=[];s.used=0;s.pos=0}
-    Object.assign(st,{cart:s.cart||200,used:s.used||0,pos:s.pos!=null?s.pos:(s.used||0),segs:segs||[],bw:s.bw||0,slow:s.slow||0});save()}{const c=await kvGet('custom');if(c)custom=Object.assign(custom,c)}applyCustom();ui();
+    Object.assign(st,{cart:s.cart||200,used:s.used||0,pos:s.pos!=null?s.pos:(s.used||0),segs:segs||[],bw:s.bw||0,slow:s.slow||0,loaded:s.loaded!==false,dxOnly:!!s.dxOnly,rid:s.rid||null,rname:s.rname||null});save()}{const c=await kvGet('custom');if(c)custom=Object.assign(custom,c)}applyCustom();ui();fit();setTimeout(fit,300);if(document.fonts)document.fonts.ready.then(fit);
   if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)startCam();else{$('#nocamtxt').textContent='No camera here. Film a clip instead.';$('#trycam').hidden=true}})();
 }
 </script>
