@@ -92,7 +92,7 @@ button:focus-visible,label.btn:focus-within{outline:3px solid var(--acc);outline
 .ctr .rd{display:flex;align-items:center;gap:6px}
 .ctr i{width:8px;height:8px;border-radius:50%;background:#5ad06a;box-shadow:0 0 5px #5ad06a,inset 0 -1px 1px #0006}
 .ctr .ft{font:600 13px 'Archivo Narrow',sans-serif;color:var(--e);text-shadow:var(--es)}
-.tgs{height:100%;align-content:center;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;align-items:start}
+.tgs{height:100%;align-content:center;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;align-items:start}
 .tg{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;padding:4px 0;min-height:44px;border-radius:8px;cursor:pointer}
 .tg .sock{position:relative;width:34px;height:46px}
 .tg .nut{position:absolute;left:5px;top:12px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,#b9bcbe 40%,#6e7174 75%,#3d3f41);box-shadow:0 2px 3px #000a,inset 0 0 0 4px #9ea1a3}
@@ -226,7 +226,7 @@ body.editmode{padding-bottom:52vh}
 .dial{position:absolute;inset:23%;border-radius:50%;padding:0;background:radial-gradient(circle at 38% 32%,#fafaf8,#b9bcbe 45%,#7d8184 80%);box-shadow:inset 0 -3px 5px #0006,inset 0 2px 2px #fff,0 0 0 4px color-mix(in srgb,var(--h2) 80%,#000),0 3px 6px #0008}
 .dial .lever{position:absolute;left:50%;top:8%;bottom:8%;width:26%;margin-left:-13%;border-radius:10px;background:linear-gradient(90deg,#8d9093,#f6f6f4 45%,#c6c9cb 60%,#6f7275);box-shadow:0 3px 4px #0009;transform:rotate(-38deg);transition:transform .2s}
 .dial[aria-pressed=true] .lever{transform:rotate(38deg)}
-.mid .tgs{grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.mid .tgs{grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
 .lensk{display:flex;flex-direction:column;align-items:center;gap:4px}
 .knob{position:relative;width:54px;height:132px;border-radius:12px;background:linear-gradient(90deg,#00000080,transparent 30%,#ffffff40 48%,transparent 66%,#00000090),repeating-linear-gradient(180deg,#7d8184 0 3px,#e9eaea 3px 5px,#a7aaad 5px 7px);background-color:#9a9d9f;box-shadow:0 4px 8px #0008,inset 0 0 0 1px #0006;touch-action:none;cursor:ns-resize}
 .knob input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;writing-mode:vertical-lr;direction:rtl}
@@ -561,6 +561,7 @@ html.cmp .logo2{font-size:30px!important}
         <button class="tg" id="stock" type="button" aria-pressed="false" aria-label="Black and white film"><span class="eng on">S/W</span><span class="sock"><span class="nut"></span><span class="bat"></span></span><span class="eng off">Col</span></button>
         <button class="tg" id="bl" type="button" aria-pressed="false" aria-label="Backlight plus one stop"><span class="eng on">+1</span><span class="sock"><span class="nut"></span><span class="bat"></span></span><span class="eng off">BL</span></button>
         <button class="tg" id="torch" type="button" aria-pressed="false" aria-label="Lamp" disabled><span class="eng on">On</span><span class="sock"><span class="nut"></span><span class="bat"></span></span><span class="eng off">Lamp</span></button>
+        <button class="tg" id="mic" type="button" aria-pressed="true" aria-label="Record sound"><span class="eng on">Mic</span><span class="sock"><span class="nut"></span><span class="bat"></span></span><span class="eng off">Mute</span></button>
       </div>
       <div class="lensk">
         <div class="knob" id="knob"><input type="range" id="zoom" min="13" max="48" step="0.5" value="13" aria-label="Zoom knob, 13 to 48 millimetre"></div>
@@ -741,7 +742,7 @@ body.editmode #stage{left:0!important;top:0!important;height:var(--dh,900px)!imp
         <div class="rstat" id="rstat"></div>
         <div class="row3">
           <button class="rbtn red" id="play" type="button">Play reel</button>
-          <select id="music" aria-label="Soundtrack"><option value="rattle">Projector rattle</option><option value="none">Silent</option><option value="file">Your own track…</option></select>
+          <select id="music" aria-label="Soundtrack"><option value="rattle">Sound + projector</option><option value="snd">Recorded sound only</option><option value="none">Silent</option><option value="file">Your own track…</option></select>
           <label class="rbtn" id="tracklab" hidden>Pick track<input type="file" id="track" accept="audio/*" hidden></label>
         </div>
         <div class="row3"><button class="rbtn" id="scanbtn" type="button">Scan</button><button class="rbtn" id="export" type="button">Export roll</button><button class="rbtn dk" id="delroll" type="button">Delete</button></div>
@@ -792,7 +793,8 @@ body.editmode #stage{left:0!important;top:0!important;height:var(--dh,900px)!imp
         <h4>Camera</h4>
         <div class="grp">
           <label class="sr tgl"><span>Mechanical haptics</span><input type="checkbox" id="shap"><i></i></label>
-          <label class="sr tgl"><span>Motor sound</span><input type="checkbox" id="ssnd"><i></i></label>
+          <label class="sr tgl"><span>Record sound (mic)</span><input type="checkbox" id="smic"><i></i></label>
+          <label class="sr tgl"><span>Motor &amp; click sounds</span><input type="checkbox" id="ssnd"><i></i></label>
           <div class="sr"><span>Footage counter</span></div>
           <div class="seg" id="sunit"><button type="button" data-v="ft">Feet</button><button type="button" data-v="m">Metres</button></div>
           <div class="sr"><span>Focusing aid</span></div>
@@ -833,7 +835,7 @@ async function save(){const d=await DB;if(!d)return;try{d.transaction('kv','read
 async function load(){const d=await DB;if(!d)return null;return new Promise(r=>{try{const q=d.transaction('kv').objectStore('kv').get('roll');q.onsuccess=()=>r(q.result||null);q.onerror=()=>r(null)}catch(e){r(null)}})}
 
 /* ---------- film shader ---------- */
-let cfg={res:'max',grain:1,gsz:1,hal:1,vig:1,weave:true,dust:true,exp:0,lift:0,haptics:true,sound:true};
+let cfg={res:'max',grain:1,gsz:1,hal:1,vig:1,weave:true,dust:true,exp:0,lift:0,haptics:true,sound:true,mic:true};
 const RES={std:[1440,1080,12e6],high:[2160,1620,24e6],max:[2880,2160,40e6]};
 const cv=document.createElement('canvas');cv.width=2880;cv.height=2160;
 const VS='attribute vec2 p;varying vec2 uv;void main(){uv=p*.5+.5;gl_Position=vec4(p,0,1);}';
@@ -916,7 +918,7 @@ async function startCam(){
     const front=st.facing==='user';stream=await navigator.mediaDevices.getUserMedia({video:front?{facingMode:'user',aspectRatio:{ideal:4/3},width:{ideal:cfg.res==='std'?1440:2880},height:{ideal:cfg.res==='std'?1080:2160},frameRate:{ideal:30}}:{facingMode:st.facing,width:{ideal:cfg.res==='std'?1920:3840},height:{ideal:cfg.res==='std'?1440:2160},frameRate:{ideal:30}},audio:false});
     src.removeAttribute('src');src.srcObject=stream;src.loop=false;await src.play();
     live=true;fileSrc=false;if(!src.videoWidth)await new Promise(r=>src.addEventListener('loadedmetadata',r,{once:true}));applyRes();track=stream.getVideoTracks()[0];if(cfg.res==='max'&&!probed)setTimeout(()=>checkMax(false),1500);setTimeout(()=>{const e=$('#camres');if(e)e.textContent=src.videoWidth?`${src.videoWidth}×${src.videoHeight}`:'–'},800);
-    const caps=track.getCapabilities?track.getCapabilities():{};$('#torch').disabled=!caps.torch;st.torch=false;
+    if(cfg.mic)getMic();const caps=track.getCapabilities?track.getCapabilities():{};$('#torch').disabled=!caps.torch;st.torch=false;
     $('#nocam').classList.remove('on');
   }catch(e){live=false;$('#nocamtxt').textContent='No camera access. Allow it, or film a clip.';$('#nocam').classList.add('on');}
   ui();
@@ -932,6 +934,14 @@ $('#torch').onclick=async()=>{if(!track)return;st.torch=!st.torch;try{await trac
 let lastMm=13,lastClk=13;$('#zoom').oninput=e=>{st.f=+e.target.value;if(Math.abs(st.f-lastClk)>=3){lastClk=st.f;clk('tick')}if(NP&&NP.Haptics&&Math.abs(st.f-lastMm)>=2){lastMm=st.f;NP.Haptics.selectionChanged&&NP.Haptics.selectionChanged().catch(()=>{})}ui()};
 $('#stock').onclick=()=>{st.bw=st.bw?0:1;save();ui()};
 $('#bl').onclick=()=>{st.bl=st.bl?0:1;ui()};
+let micStream=null;
+async function getMic(){if(micStream&&micStream.getAudioTracks().some(t=>t.readyState==='live'))return micStream;
+  try{micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:{ideal:2}},video:false})}catch(e){micStream=null}return micStream}
+async function setMic(on){if(rec)return flash('Let go of Run before switching the mic.');cfg.mic=!!on;saveCfg();ui();
+  if(on){const m=await getMic();if(!m){cfg.mic=false;saveCfg();ui();return flash('No microphone access. Allow it in Settings to record sound.')}flash('Sound on: the mic records with every take (not in slow motion).')}
+  else{if(micStream){micStream.getTracks().forEach(t=>t.stop());micStream=null}flash('Mic off: silent film.')}
+  const c=$('#smic');if(c)c.checked=!!cfg.mic}
+$('#mic').onclick=()=>setMic(!cfg.mic);
 $('#cart').onclick=()=>{if(st.used>0||st.segs.length)return flash('This roll has footage. Unload it first; the new length applies to an empty roll.');st.cart=st.cart===200?50:200;save();ui()};
 
 /* ---------- motor sound + haptics ---------- */
@@ -948,6 +958,7 @@ function buzz(on){if(on&&!cfg.haptics)return;if(NP&&NP.Haptics){clearInterval(ha
 
 /* ---------- recording ---------- */
 const MIME=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m))||'';
+const MIMEA=['video/mp4;codecs=avc1,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m))||'';
 let cvStream=null,lastRec=null;
 const lim=()=>st.dxOnly?st.used:st.cart;
 function startRec(){
@@ -959,11 +970,13 @@ function startRec(){
   if(fileSrc)src.play().catch(()=>{});
   draw(performance.now());
   if(cvStream)cvStream.getTracks().forEach(t=>t.stop());cvStream=cv.captureStream(st.slow?54:30);const ch=[];
-  const br=(RES[cfg.res]||RES.max)[2];try{mr=new MediaRecorder(cvStream,MIME?{mimeType:MIME,videoBitsPerSecond:br}:{})}catch(e){try{mr=new MediaRecorder(cvStream,MIME?{mimeType:MIME,videoBitsPerSecond:Math.min(br,16e6)}:{})}catch(e2){return flash('Recording failed to start. Try a lower resolution in Settings.')}}
+  const at=(cfg.mic&&!st.slow&&micStream)?micStream.getAudioTracks().find(t=>t.readyState==='live'):null;const rs=at?new MediaStream([...cvStream.getVideoTracks(),at]):cvStream;const MM=at?MIMEA:MIME;
+  const br=(RES[cfg.res]||RES.max)[2];const ab=at?{audioBitsPerSecond:192000}:{};try{mr=new MediaRecorder(rs,MM?{mimeType:MM,videoBitsPerSecond:br,...ab}:{})}catch(e){try{mr=new MediaRecorder(rs,MM?{mimeType:MM,videoBitsPerSecond:Math.min(br,16e6),...ab}:{})}catch(e2){return flash('Recording failed to start. Try a lower resolution in Settings.')}}
+  mr.snd=at?1:0;
   const m=mr;lastRec=m;m.done=new Promise(res=>m._res=res);m.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
   m.p0=st.pos;m.k=st.slow?3:1;recK=m.k;recBase=st.segs.slice();gSeg=null;
-  m.onstop=()=>{if(ch.reduce((a,x)=>a+x.size,0)<=200&&cfg.res==='max'){cfg.res='high';applyRes();saveCfg();flash('That clip could not be recorded at 2880\u00d72160. Switched to 2160\u00d71620.')}const b=new Blob(ch,{type:m.mimeType||MIME||'video/webm'});const d=(m.p1||st.pos)-m.p0;if(b.size>200&&d>.05){st.segs=insertSeg(st.segs,{blob:b,start:m.p0,dur:d,inPt:0,k:m.k,raw:1});save()}ui();ghostShow();m._res()};
-  m.start(250);rec=true;lastTick=performance.now();motorOn(true);buzz(true);cam.classList.add('recon');ui();
+  m.onstop=()=>{if(ch.reduce((a,x)=>a+x.size,0)<=200&&cfg.res==='max'){cfg.res='high';applyRes();saveCfg();flash('That clip could not be recorded at 2880\u00d72160. Switched to 2160\u00d71620.')}const b=new Blob(ch,{type:m.mimeType||MIME||'video/webm'});const d=(m.p1||st.pos)-m.p0;if(b.size>200&&d>.05){st.segs=insertSeg(st.segs,{blob:b,start:m.p0,dur:d,inPt:0,k:m.k,raw:1,snd:m.snd||0});save()}ui();ghostShow();m._res()};
+  m.start(250);rec=true;lastTick=performance.now();if(!m.snd)motorOn(true);buzz(true);cam.classList.add('recon');ui();
 }
 function stopRec(){if(!rec)return;rec=false;mr.p1=st.pos;gSeg=null;ghost.pause();try{mr.stop()}catch(e){}if(fileSrc)src.pause();motorOn(false);buzz(false);cam.classList.remove('recon');save();ui()}
 const rb=$('#recbtn');
@@ -994,7 +1007,7 @@ function flash(t){const h=$('#hint');h.textContent=t;h.style.color='#c2410c';cle
 function ui(){
   $('#lensv').textContent=Math.round(st.f)+' mm';$('#knob').style.backgroundPosition=`0 0,0 ${((st.f-13)*5).toFixed(1)}px`;$('#zoom').value=st.f;
   src.style.transform=`scale(${zoomTotal()})${st.facing==='user'&&live?' scaleX(-1)':''}`;
-  $('#stock').setAttribute('aria-pressed',!!st.bw);$('#bl').setAttribute('aria-pressed',!!st.bl);$('#torch').setAttribute('aria-pressed',st.torch);
+  $('#stock').setAttribute('aria-pressed',!!st.bw);$('#bl').setAttribute('aria-pressed',!!st.bl);$('#torch').setAttribute('aria-pressed',st.torch);$('#mic').setAttribute('aria-pressed',!!cfg.mic);
   {const k=stockOf(st.stock);$('#stockb').textContent=k?`${k.iso} · ${k.name.split(',')[0]}`:(st.bw?'B&W reversal':'Colour reversal');}$('#cartft').textContent=(st.cart/4)+' ft';{const k=stockOf(st.stock);$('#cartlbl').style.background=k?`linear-gradient(90deg,${k.c1} 0 58%,${k.c2} 58% 72%,${k.c3} 72%)`:(st.bw?'linear-gradient(90deg,#e9e6df 0 58%,#6b6b6b 58% 72%,#1c1c1c 72%)':'');}
   const ft=st.cart/4,UF=custom.u==='m'?.3048:1,un=custom.u==='m'?'m':'ft',tot=ft*UF;$('#ft').textContent=`${(st.pos/4*UF).toFixed(1)} / ${+tot.toFixed(1)} ${un}`;$('#cart').textContent=ft+' ft';$('#cartlbl').classList.toggle('exp',st.used>=st.cart);
   $('#fptr').style.left=(Math.min(st.pos/st.cart,1)*100).toFixed(2)+'%';$('#speed').setAttribute('aria-pressed',!!st.slow);
@@ -1085,7 +1098,8 @@ function develop(r){
     if(k<1)return requestAnimationFrame(tk);
     ov.classList.remove('on');r.state='developed';r.date=Date.now();r.scan=defScan();{const k=stockOf(r.stock);if(k){r.scan.grain=+(r.scan.grain*k.grain).toFixed(2);r.scan.hal=+(r.scan.hal*k.hal).toFixed(2)}}saveRolls();sel2={id:r.id};shelves();panel()})(t0);
 }
-function cueSeg(i){const sg=list[i];if(!sg)return;idx=i;const u=bu(sg.blob);
+let pvNode=null,pvGain=null;function pvAudio(){const a=audio();if(!a)return null;if(!pvNode){try{pvNode=a.createMediaElementSource(pv);pvGain=a.createGain();pvNode.connect(pvGain);pvGain.connect(a.destination)}catch(e){return null}}return pvGain}
+function cueSeg(i){const sg=list[i];if(!sg)return;idx=i;const u=bu(sg.blob);{const m=$('#music').value,on=!!(sg.snd&&(sg.k||1)===1&&(m==='rattle'||m==='snd'));if(on&&pvAudio()){pv.muted=false;pvGain.gain.value=1}else{pv.muted=true}}
   const go=()=>{try{pv.currentTime=sg.inPt;pv.playbackRate=1/(sg.k||1)}catch(e){}if(playing)pv.play().catch(()=>{})};
   if(pv.dataset.u!==u){pv.dataset.u=u;pv.src=u;pv.onloadedmetadata=go}else go()}
 function segEnd(){if(!playing)return;const sg=list[idx];if(!sg)return;if(pv.currentTime>=sg.inPt+sg.dur/(sg.k||1)-.04||pv.ended){if(idx<list.length-1)cueSeg(idx+1);else{stopPlay();if(exporting)exporting()}return}requestAnimationFrame(segEnd)}
@@ -1106,7 +1120,7 @@ function soundOn(out){const a=audio();if(!a)return;const m=$('#music').value;
   if(m==='rattle')rat=rattle(a,out,.05);
   if(m==='file'&&musicEl.src){if(!musicNode){musicNode=a.createMediaElementSource(musicEl);}musicNode.disconnect();musicNode.connect(a.destination);if(out!==a.destination)musicNode.connect(out);musicEl.currentTime=0;musicEl.play().catch(()=>{})}}
 function soundOff(){if(rat){rat.stop();rat=null}musicEl.pause()}
-function stopPlay(){playing=false;pv.pause();soundOff();$('#play').textContent='Play reel'}
+function stopPlay(){playing=false;pv.pause();pv.muted=true;soundOff();$('#play').textContent='Play reel'}
 $('#play').onclick=()=>{if(!list.length||exporting)return;audio();if(playing)return stopPlay();$('#play').textContent='Stop';soundOn(actx&&actx.destination);playFrom(0)};
 
 $('#export').onclick=async()=>{
@@ -1114,10 +1128,10 @@ $('#export').onclick=async()=>{
   stopPlay();$('#scanp').hidden=true;const R0=RES[cfg.res]||RES.max;pcSize(R0[0],R0[1]);
   $('#msg').textContent=`Exporting ${R0[0]}×${R0[1]}: the roll plays through once in real time…`;
   const dest=a?a.createMediaStreamDestination():null;
-  const vs=pc.captureStream(30);const ms=new MediaStream([...vs.getVideoTracks(),...(dest?dest.stream.getAudioTracks():[])]);
-  const parts=[];let r;try{r=new MediaRecorder(ms,MIME?{mimeType:MIME,videoBitsPerSecond:R0[2]}:{})}catch(e){try{r=new MediaRecorder(ms,MIME?{mimeType:MIME,videoBitsPerSecond:16e6}:{})}catch(e2){pcSize(960,720);return $('#msg').textContent='Export failed to start.'}}
+  if(dest&&pvAudio())pvGain.connect(dest);const vs=pc.captureStream(30);const ms=new MediaStream([...vs.getVideoTracks(),...(dest?dest.stream.getAudioTracks():[])]);const MX=list.some(x=>x.snd)?MIMEA:MIME;
+  const parts=[];let r;try{r=new MediaRecorder(ms,MX?{mimeType:MX,videoBitsPerSecond:R0[2]}:{})}catch(e){try{r=new MediaRecorder(ms,MX?{mimeType:MX,videoBitsPerSecond:16e6}:{})}catch(e2){pcSize(960,720);return $('#msg').textContent='Export failed to start.'}}
   r.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};
-  r.onstop=async()=>{vs.getTracks().forEach(t=>t.stop());pcSize(960,720);const type=r.mimeType||MIME||'video/webm';const blob=new Blob(parts,{type});const name=(cur?cur.name.replace(/[^\w -]+/g,'').trim().replace(/\s+/g,'-'):'harberts8-roll')+'.'+(type.includes('mp4')?'mp4':'webm');
+  r.onstop=async()=>{vs.getTracks().forEach(t=>t.stop());if(dest&&pvGain)try{pvGain.disconnect(dest)}catch(e){}pcSize(960,720);const type=r.mimeType||MIME||'video/webm';const blob=new Blob(parts,{type});const name=(cur?cur.name.replace(/[^\w -]+/g,'').trim().replace(/\s+/g,'-'):'harberts8-roll')+'.'+(type.includes('mp4')?'mp4':'webm');
     exporting=null;$('#play').disabled=false;$('#export').disabled=false;$('#scanbtn').disabled=false;
     if(blob.size<1000)return $('#msg').textContent='Export failed. Try a lower resolution in Settings.';
     if(NP&&NP.Filesystem&&NP.Share){try{$('#msg').textContent='Preparing your roll…';
@@ -1292,7 +1306,7 @@ function setUI(){
   $('#svig').value=cfg.vig;$('#vvig').textContent=Math.round(cfg.vig*100)+'%';
   $('#sexp').value=cfg.exp;$('#vexp').textContent=(cfg.exp>=0?'+':'')+cfg.exp.toFixed(2)+' stops';
   $('#slift').value=cfg.lift;$('#vlift').textContent='+'+cfg.lift.toFixed(2)+' stops';
-  $('#sweave').checked=!!cfg.weave;$('#sdust').checked=!!cfg.dust;$('#shap').checked=!!cfg.haptics;$('#ssnd').checked=!!cfg.sound;
+  $('#sweave').checked=!!cfg.weave;$('#sdust').checked=!!cfg.dust;$('#shap').checked=!!cfg.haptics;$('#ssnd').checked=!!cfg.sound;$('#smic').checked=!!cfg.mic;
   const dv=rolls.filter(r=>r.state!=='exposed').length,ex=rolls.length-dv;let bytes=0;rolls.forEach(r=>r.segs.forEach(g=>bytes+=g.blob&&g.blob.size||0));
   $('#sstore').textContent=`${ex} exposed · ${dv} developed · ${(bytes/1048576).toFixed(0)} MB`;
   $('#camres').textContent=src.videoWidth?`${src.videoWidth}×${src.videoHeight}`:'–';
@@ -1306,6 +1320,7 @@ $('#sunit').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;custom
 $('#said').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;custom.aid=b.dataset.v;saveCustom();applyCustom();setUI();tick()};
 [['sgrain','grain'],['shal','hal'],['svig','vig'],['sexp','exp'],['slift','lift']].forEach(([id,k])=>{$('#'+id).oninput=e=>{cfg[k]=+e.target.value;setUI()};$('#'+id).onchange=()=>saveCfg()});
 [['sweave','weave'],['sdust','dust'],['shap','haptics'],['ssnd','sound']].forEach(([id,k])=>{$('#'+id).onchange=e=>{cfg[k]=e.target.checked;saveCfg();tick()}});
+$('#smic').onchange=e=>setMic(e.target.checked);
 document.querySelector('#setp .chips').onclick=e=>{const b=e.target.closest('[data-e]');if(!b)return;cfg.exp=+b.dataset.e;cfg.lift=+b.dataset.l;saveCfg();setUI();tick()};
 $('#sdelall').onclick=async()=>{const n=rolls.filter(r=>r.state!=='exposed').length;if(!n)return;if(!await ask(`Delete all ${n} developed roll${n===1?'':'s'} from this phone? This cannot be undone.`))return;rolls=rolls.filter(r=>r.state==='exposed');saveRolls();sel2=null;cur=null;shelves();panel();setUI()};
 /* ---------- boot ---------- */
