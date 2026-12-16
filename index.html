@@ -453,6 +453,36 @@ html.cmp .mid .tg .sock{transform:scale(.9)}
 html.cmp .ribs{padding:4px 14px!important}
 html.cmp .leap{padding:10px 10px 8px!important;gap:4px!important}
 html.cmp .logo2{font-size:30px!important}
+/* ---------- settings sheet ---------- */
+.ctop3 .cbtns{display:flex;gap:8px}
+.setp{position:absolute;inset:0;z-index:5;background:#1c1c1e;border-radius:0;display:flex;flex-direction:column;padding-top:var(--sat,0px);color:#e9e3d6}
+.setp[hidden]{display:none!important}
+.sethd{position:relative;display:flex;justify-content:center;align-items:center;height:64px;border-bottom:1px solid #ffffff14;flex:none}
+.sethd h3{margin:0;font:600 19px -apple-system,system-ui,sans-serif;color:#e9e3d6}
+.sdone{position:absolute;right:12px;top:10px;min-height:44px;padding:0 18px;border-radius:22px;border:0;background:#3a3a3c;color:#e9e3d6;font:600 17px -apple-system,system-ui,sans-serif;cursor:pointer}
+.setsc{flex:1;min-height:0;overflow-y:auto;padding:6px 14px calc(var(--sab,0px) + 24px);-webkit-overflow-scrolling:touch}
+.setsc h4{margin:22px 6px 8px;font:700 17px -apple-system,system-ui,sans-serif;color:#e9e3d6}
+.grp{background:#2c2c2e;border-radius:22px;padding:6px 16px}
+.sr{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:50px;font:400 17px -apple-system,system-ui,sans-serif;border-bottom:1px solid #ffffff12;color:#e9e3d6}
+.sr:last-child{border-bottom:0}
+.sr b{font-weight:400;color:#b9b3a6;text-align:right}
+.grp input[type=range]{width:100%;height:36px;accent-color:#e8d4a0;margin:0 0 6px}
+.seg{display:flex;gap:4px;background:#1c1c1e;border-radius:12px;padding:3px;margin:2px 0 10px}
+.seg button{flex:1;min-height:38px;border:0;border-radius:9px;background:transparent;color:#cfc8b9;font:500 14px -apple-system,system-ui,sans-serif;cursor:pointer;padding:0 4px}
+.seg button[aria-pressed=true]{background:#5a5348;color:#fff}
+.tgl{cursor:pointer}
+.tgl input{position:absolute;opacity:0;pointer-events:none}
+.tgl i{position:relative;flex:none;width:62px;height:34px;border-radius:17px;background:#4a4a4e;transition:background .2s}
+.tgl i::after{content:"";position:absolute;top:3px;left:3px;width:40px;height:28px;border-radius:14px;background:#fff;transition:left .2s;box-shadow:0 2px 4px #0006}
+.tgl input:checked+i{background:#e8d4a0}
+.tgl input:checked+i::after{left:19px}
+.tgl input:focus-visible+i{outline:2px solid #e8d4a0;outline-offset:2px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:6px 0 12px}
+.chips button{min-height:40px;padding:0 16px;border-radius:20px;border:0;background:#5a5348;color:#efe7d6;font:500 15px -apple-system,system-ui,sans-serif;cursor:pointer}
+.sn{margin:8px 8px 0;font:400 14px/1.35 -apple-system,system-ui,sans-serif;color:#a8a296}
+.sab{margin:12px 0;font:400 17px/1.35 -apple-system,system-ui,sans-serif;color:#e9e3d6}
+.sdel{width:100%;background:none;border:0;color:#ff6b5b;cursor:pointer;justify-content:flex-start}
+.cab{position:relative}
 </style>
 <div class="probe" id="probe"></div><div id="fullp"></div>
 <div class="stage" id="stage">
@@ -619,7 +649,7 @@ html.cmp .logo2{font-size:30px!important}
 <section class="reel" id="reel" aria-label="Film closet">
   <div class="stage" id="stage2">
   <div class="cab">
-    <div class="ctop3"><h2>Film closet</h2><button class="rbtn" id="back" type="button">Close</button></div>
+    <div class="ctop3"><h2>Film closet</h2><span class="cbtns"><button class="rbtn" id="setbtn" type="button">Settings</button><button class="rbtn" id="back" type="button">Close</button></span></div>
     <div class="shelf3"><div class="slab eng w">Exposed · not developed</div><div class="srow3" id="rowExp"></div></div>
     <div class="shelf3"><div class="slab eng w">Developed</div><div class="srow3" id="rowDev"></div></div>
     <div class="panel3" id="panel">
@@ -646,6 +676,57 @@ html.cmp .logo2{font-size:30px!important}
       </div>
       <div class="msg" id="msg"></div>
     </div>
+    <div class="setp" id="setp" hidden>
+      <div class="sethd"><h3>Settings</h3><button class="sdone" id="setdone" type="button">Done</button></div>
+      <div class="setsc">
+        <h4>Recording</h4>
+        <div class="grp">
+          <div class="sr"><span>Resolution</span></div>
+          <div class="seg" id="sres"><button type="button" data-v="std">1440×1080</button><button type="button" data-v="high">2160×1620</button><button type="button" data-v="max">2880×2160</button></div>
+          <div class="sr"><span>Camera delivers</span><b id="camres">–</b></div>
+        </div>
+        <p class="sn">Footage is cropped to the 4:3 Super 8 frame and recorded at a high bitrate. 2880×2160 looks best but uses more storage and battery.</p>
+        <h4>Film look</h4>
+        <div class="grp">
+          <div class="sr"><span>Film stock</span></div>
+          <div class="seg" id="sstock"><button type="button" data-v="0">Colour reversal</button><button type="button" data-v="1">B&amp;W reversal</button></div>
+          <div class="sr"><span>Grain</span><b id="vgrain"></b></div><input type="range" id="sgrain" min="0" max="2" step="0.05">
+          <div class="seg" id="sgsz"><button type="button" data-v="1.4">Fine</button><button type="button" data-v="1">Normal</button><button type="button" data-v="0.7">Coarse</button></div>
+          <div class="sr"><span>Halation</span><b id="vhal"></b></div><input type="range" id="shal" min="0" max="2" step="0.05">
+          <div class="sr"><span>Vignette</span><b id="vvig"></b></div><input type="range" id="svig" min="0" max="1" step="0.05">
+          <label class="sr tgl"><span>Gate weave</span><input type="checkbox" id="sweave"><i></i></label>
+          <label class="sr tgl"><span>Dust &amp; scratches</span><input type="checkbox" id="sdust"><i></i></label>
+        </div>
+        <p class="sn">Applies to new footage. What you already shot keeps its look.</p>
+        <h4>Default scan settings</h4>
+        <div class="grp">
+          <div class="sr"><span>Film exposure</span><b id="vexp"></b></div><input type="range" id="sexp" min="-2" max="2" step="0.25">
+          <div class="sr"><span>Scan lift</span><b id="vlift"></b></div><input type="range" id="slift" min="0" max="1" step="0.05">
+          <div class="chips"><button type="button" data-e="0" data-l="0">Normal</button><button type="button" data-e="-1" data-l="0.3">−1 + lift</button><button type="button" data-e="-2" data-l="0.6">−2 + lift</button><button type="button" data-e="1" data-l="0">+1</button></div>
+        </div>
+        <h4>Camera</h4>
+        <div class="grp">
+          <label class="sr tgl"><span>Mechanical haptics</span><input type="checkbox" id="shap"><i></i></label>
+          <label class="sr tgl"><span>Motor sound</span><input type="checkbox" id="ssnd"><i></i></label>
+          <div class="sr"><span>Footage counter</span></div>
+          <div class="seg" id="sunit"><button type="button" data-v="ft">Feet</button><button type="button" data-v="m">Metres</button></div>
+          <div class="sr"><span>Focusing aid</span></div>
+          <div class="seg" id="said"><button type="button" data-v="split">Split image</button><button type="button" data-v="prism">Microprism</button><button type="button" data-v="ground">Ground glass</button></div>
+        </div>
+        <h4>Storage</h4>
+        <div class="grp">
+          <div class="sr"><span>Rolls on this phone</span><b id="sstore">–</b></div>
+          <button type="button" class="sr sdel" id="sdelall">Delete all developed rolls</button>
+        </div>
+        <h4>About Harberts 8</h4>
+        <div class="grp">
+          <p class="sab">A Super 8 film camera, simulated on your phone. Built for Tom Harberts.</p>
+          <div class="sr"><span>Version</span><b>1.1</b></div>
+          <div class="sr"><span>Frame</span><b>4:3 · 18 fps · 48 fps slow motion</b></div>
+        </div>
+        <p class="sn">Film looks are simulations, not replicas of any manufacturer's stock. Everything is processed on this phone.</p>
+      </div>
+    </div>
   </div>
   </div>
 </section>
@@ -667,7 +748,9 @@ async function save(){const d=await DB;if(!d)return;try{d.transaction('kv','read
 async function load(){const d=await DB;if(!d)return null;return new Promise(r=>{try{const q=d.transaction('kv').objectStore('kv').get('roll');q.onsuccess=()=>r(q.result||null);q.onerror=()=>r(null)}catch(e){r(null)}})}
 
 /* ---------- film shader ---------- */
-const cv=document.createElement('canvas');cv.width=960;cv.height=720;
+let cfg={res:'max',grain:1,gsz:1,hal:1,vig:1,weave:true,dust:true,exp:0,lift:0,haptics:true,sound:true};
+const RES={std:[1440,1080,12e6],high:[2160,1620,24e6],max:[2880,2160,40e6]};
+const cv=document.createElement('canvas');cv.width=2880;cv.height=2160;
 const gl=cv.getContext('webgl',{preserveDrawingBuffer:true,antialias:false});
 const VS='attribute vec2 p;varying vec2 uv;void main(){uv=p*.5+.5;gl_Position=vec4(p,0,1);}';
 const FS=`#ifdef GL_FRAGMENT_PRECISION_HIGH
@@ -675,7 +758,7 @@ precision highp float;
 #else
 precision mediump float;
 #endif
-uniform sampler2D t,t2;uniform vec2 sc,wv,res;uniform float tm,bw,ex,zm,fk,gon;varying vec2 uv;
+uniform sampler2D t,t2;uniform vec2 sc,wv,res;uniform float tm,bw,ex,zm,fk,gon,gamt,gsz,hal,dust,vig,expo,lift;varying vec2 uv;
 float h(vec2 p){vec3 p3=fract(vec3(p.xyx)*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+1.),f.x),f.y);}
 float gr(vec2 px,float s){vec2 o=vec2(h(vec2(s,1.7)),h(vec2(s,9.2)))*600.;return vn(px/1.7+o)*.5+vn(px/3.4+o*1.31)*.32+vn(px/.95+o*.77)*.18-.5;}
@@ -686,22 +769,23 @@ void main(){
  vec3 c=(S(u)*4.+(S(u+vec2(r,0))+S(u-vec2(r,0))+S(u+vec2(0,r))+S(u-vec2(0,r)))*2.+S(u+vec2(q,q))+S(u-vec2(q,q))+S(u+vec2(q,-q))+S(u-vec2(q,q)*vec2(1.,-1.)))/16.;
  vec3 g=vec3(0);for(int i=0;i<8;i++){float a=float(i)*.785;g+=S(u+vec2(cos(a),sin(a))*.018);} g/=8.;
  float hl=max(L(g)*ex-.62,0.);
- c*=ex*fk;
- c+=hl*mix(vec3(1.,.38,.18),vec3(.9),bw)*1.1;
+ c*=ex*fk*expo;
+ c+=hl*mix(vec3(1.,.38,.18),vec3(.9),bw)*1.1*hal;
  c=c*(2.51*c+.03)/(c*(2.43*c+.59)+.14);
+ c=c*(1.-lift*.12)+lift*vec3(.07,.065,.06);
  float l=L(c);
  if(bw>.5){l=smoothstep(.03,.97,l);c=vec3(l)*vec3(1.,.985,.95);}
  else{c=mix(vec3(l),c,1.18);c=c*.93+mix(vec3(.02,.03,.05),vec3(.04,.02,0.),l);}
  float fr=floor(tm*18.);
- vec2 px=u*res;float gm=gr(px,fr);
+ vec2 px=u*vec2(960.,720.)*gsz;float gm=gr(px,fr);
  vec3 gv=bw>.5?vec3(gm):mix(vec3(gm),vec3(gr(px,fr+11.),gr(px,fr+23.),gr(px,fr+37.)),.45);
  float amp=(bw>.5?.20:.15)*(.6+.4*smoothstep(.0,.3,l))*(1.-.55*smoothstep(.55,1.,l));
- c+=gv*amp;
+ c+=gv*amp*gamt;
  c*=1.+(h(vec2(fr,5.3))-.5)*.035;
  vec2 cell=floor(u*vec2(48.,36.));float d=h(cell+fr*.37);
- if(d>.9965){vec2 f=fract(u*vec2(48.,36.))-.5;c*=mix(.25,1.,smoothstep(.05,.22,length(f)));}
- if(h(vec2(fr,3.1))>.82){float x=h(vec2(fr,7.7));c*=1.-.35*smoothstep(.0025,0.,abs(u.x-x));}
- vec2 v=u-.5;c*=smoothstep(1.,.25,length(v*vec2(1.15,1.)))*.55+.45;
+ if(dust>.5&&d>.9965){vec2 f=fract(u*vec2(48.,36.))-.5;c*=mix(.25,1.,smoothstep(.05,.22,length(f)));}
+ if(dust>.5&&h(vec2(fr,3.1))>.82){float x=h(vec2(fr,7.7));c*=1.-.35*smoothstep(.0025,0.,abs(u.x-x));}
+ vec2 v=u-.5;c*=mix(1.,smoothstep(1.,.25,length(v*vec2(1.15,1.)))*.55+.45,vig);
  vec2 b=abs(v)-vec2(.5-.045);float m=length(max(b,0.))-.045;c*=smoothstep(.004,-.004,m+.004);
  if(gon>.5){vec3 g2=texture2D(t2,uv).rgb;c=1.-(1.-clamp(c,0.,1.))*(1.-g2*.9);}
  gl_FragColor=vec4(clamp(c,0.,1.),1.);}`;
@@ -709,11 +793,12 @@ function sh(type,s){const o=gl.createShader(type);gl.shaderSource(o,s);gl.compil
 const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
 gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
 const ap=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(ap);gl.vertexAttribPointer(ap,2,gl.FLOAT,false,0,0);
-const U={};['t','t2','sc','wv','res','tm','bw','ex','zm','fk','gon'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
+const U={};['t','t2','sc','wv','res','tm','bw','ex','zm','fk','gon','gamt','gsz','hal','dust','vig','expo','lift'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
 gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
 [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE));
 gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
-gl.viewport(0,0,960,720);
+gl.viewport(0,0,cv.width,cv.height);
+function applyRes(){const r=RES[cfg.res]||RES.max;if(cv.width!==r[0]){cv.width=r[0];cv.height=r[1];gl.viewport(0,0,r[0],r[1]);if(cvStream){cvStream.getTracks().forEach(t=>t.stop());cvStream=null}}}
 const tex2=gl.createTexture();gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tex2);
 [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
 gl.activeTexture(gl.TEXTURE0);gl.uniform1i(U.t,0);gl.uniform1i(U.t2,1);
@@ -723,8 +808,9 @@ function draw(now){
   const vw=src.videoWidth,vh=src.videoHeight;if(!vw)return;
   try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,src)}catch(e){return}
   const va=vw/vh,ta=4/3;gl.uniform2f(U.sc,va>ta?ta/va:1,va>ta?1:va/ta);
-  const s=now/1000;gl.uniform2f(U.wv,(Math.sin(s*7.3)+Math.sin(s*17.1))*.0009,(Math.sin(s*5.1)+Math.random()-.5)*.0016);
-  gl.uniform2f(U.res,960,720);gl.uniform1f(U.tm,s);gl.uniform1f(U.bw,st.bw);gl.uniform1f(U.ex,st.bl?2:1.05);
+  const s=now/1000;gl.uniform1f(U.gamt,cfg.grain);gl.uniform1f(U.gsz,cfg.gsz);gl.uniform1f(U.hal,cfg.hal);gl.uniform1f(U.dust,cfg.dust?1:0);gl.uniform1f(U.vig,cfg.vig);gl.uniform1f(U.expo,Math.pow(2,cfg.exp));gl.uniform1f(U.lift,cfg.lift);
+  const wk=cfg.weave?1:0;gl.uniform2f(U.wv,wk*(Math.sin(s*7.3)+Math.sin(s*17.1))*.0009,wk*(Math.sin(s*5.1)+Math.random()-.5)*.0016);
+  gl.uniform2f(U.res,cv.width,cv.height);gl.uniform1f(U.tm,s);gl.uniform1f(U.bw,st.bw);gl.uniform1f(U.ex,st.bl?2:1.05);
   gl.uniform1f(U.zm,zoomTotal());gl.uniform1f(U.fk,.96+Math.random()*.06);
   let gon=0;if(gSeg&&ghost.readyState>=2&&ghost.videoWidth){gl.activeTexture(gl.TEXTURE1);try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,ghost);gon=1}catch(e){}gl.activeTexture(gl.TEXTURE0)}
   gl.uniform1f(U.gon,gon);
@@ -742,9 +828,9 @@ async function startCam(){
   $('#nocamtxt').textContent='Starting camera…';
   if(stream)stream.getTracks().forEach(t=>t.stop());
   try{
-    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:st.facing,width:{ideal:1280},height:{ideal:960}},audio:false});
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:st.facing,width:{ideal:cfg.res==='std'?1920:3840},height:{ideal:cfg.res==='std'?1440:2160},frameRate:{ideal:30}},audio:false});
     src.removeAttribute('src');src.srcObject=stream;src.loop=false;await src.play();
-    live=true;fileSrc=false;track=stream.getVideoTracks()[0];
+    live=true;fileSrc=false;track=stream.getVideoTracks()[0];if(cfg.res==='max'&&!probed)setTimeout(()=>checkMax(false),1500);setTimeout(()=>{const e=$('#camres');if(e)e.textContent=src.videoWidth?`${src.videoWidth}×${src.videoHeight}`:'–'},800);
     const caps=track.getCapabilities?track.getCapabilities():{};$('#torch').disabled=!caps.torch;st.torch=false;
     $('#nocam').classList.remove('on');
   }catch(e){live=false;$('#nocamtxt').textContent='No camera access. Allow it, or film a clip.';$('#nocam').classList.add('on');}
@@ -770,9 +856,9 @@ function rattle(a,out,vol){const n=a.createBufferSource();n.buffer=noiseBuf(a);n
   const g=a.createGain();g.gain.value=0;const lfo=a.createOscillator();lfo.type='square';lfo.frequency.value=18;const lg=a.createGain();lg.gain.value=vol*.5;
   const base=a.createConstantSource?a.createConstantSource():null;lfo.connect(lg).connect(g.gain);if(base){base.offset.value=vol*.6;base.connect(g.gain);base.start()}
   n.connect(f).connect(g).connect(out);n.start();lfo.start();return{stop(){try{n.stop();lfo.stop();base&&base.stop()}catch(e){}}}}
-function motorOn(on){const a=audio();if(!a)return;if(on){motor=rattle(a,a.destination,.06)}else if(motor){motor.stop();motor=null}}
+function motorOn(on){const a=audio();if(!a)return;if(on&&!cfg.sound)return;if(on){motor=rattle(a,a.destination,.06)}else if(motor){motor.stop();motor=null}}
 let hapT=null;
-function buzz(on){if(NP&&NP.Haptics){clearInterval(hapT);hapT=null;if(on){NP.Haptics.impact({style:'LIGHT'}).catch(()=>{});hapT=setInterval(()=>NP.Haptics.impact({style:'LIGHT'}).catch(()=>{}),56)}return}
+function buzz(on){if(on&&!cfg.haptics)return;if(NP&&NP.Haptics){clearInterval(hapT);hapT=null;if(on){NP.Haptics.impact({style:'LIGHT'}).catch(()=>{});hapT=setInterval(()=>NP.Haptics.impact({style:'LIGHT'}).catch(()=>{}),56)}return}
   if(!navigator.vibrate)return;try{navigator.vibrate(on?Array(400).fill([12,44]).flat():0)}catch(e){}}
 
 /* ---------- recording ---------- */
@@ -788,10 +874,10 @@ function startRec(){
   if(fileSrc)src.play().catch(()=>{});
   draw(performance.now());
   if(cvStream)cvStream.getTracks().forEach(t=>t.stop());cvStream=cv.captureStream(st.slow?54:30);const ch=[];
-  try{mr=new MediaRecorder(cvStream,MIME?{mimeType:MIME,videoBitsPerSecond:8e6}:{})}catch(e){return flash('Recording failed to start.')}
+  const br=(RES[cfg.res]||RES.max)[2];try{mr=new MediaRecorder(cvStream,MIME?{mimeType:MIME,videoBitsPerSecond:br}:{})}catch(e){try{mr=new MediaRecorder(cvStream,MIME?{mimeType:MIME,videoBitsPerSecond:Math.min(br,16e6)}:{})}catch(e2){return flash('Recording failed to start. Try a lower resolution in Settings.')}}
   const m=mr;lastRec=m;m.done=new Promise(res=>m._res=res);m.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
   m.p0=st.pos;m.k=st.slow?3:1;recK=m.k;recBase=st.segs.slice();gSeg=null;
-  m.onstop=()=>{const b=new Blob(ch,{type:m.mimeType||MIME||'video/webm'});const d=(m.p1||st.pos)-m.p0;if(b.size>200&&d>.05){st.segs=insertSeg(st.segs,{blob:b,start:m.p0,dur:d,inPt:0,k:m.k});save()}ui();ghostShow();m._res()};
+  m.onstop=()=>{if(ch.reduce((a,x)=>a+x.size,0)<=200&&cfg.res==='max'){cfg.res='high';applyRes();saveCfg();flash('That clip could not be recorded at 2880\u00d72160. Switched to 2160\u00d71620.')}const b=new Blob(ch,{type:m.mimeType||MIME||'video/webm'});const d=(m.p1||st.pos)-m.p0;if(b.size>200&&d>.05){st.segs=insertSeg(st.segs,{blob:b,start:m.p0,dur:d,inPt:0,k:m.k});save()}ui();ghostShow();m._res()};
   m.start(250);rec=true;lastTick=performance.now();motorOn(true);buzz(true);cam.classList.add('recon');ui();
 }
 function stopRec(){if(!rec)return;rec=false;mr.p1=st.pos;gSeg=null;ghost.pause();try{mr.stop()}catch(e){}if(fileSrc)src.pause();motorOn(false);buzz(false);cam.classList.remove('recon');save();ui()}
@@ -932,12 +1018,12 @@ $('#play').onclick=()=>{if(!list.length||exporting)return;audio();if(playing)ret
 $('#export').onclick=async()=>{
   if(!list.length||exporting)return;const a=audio();if(!window.MediaRecorder)return $('#msg').textContent='This browser cannot export video.';
   stopPlay();$('#msg').textContent='Exporting: the reel plays through once in real time…';
-  const ec=document.createElement('canvas');ec.width=960;ec.height=720;const x=ec.getContext('2d');
+  const ec=document.createElement('canvas');ec.width=cv.width;ec.height=cv.height;const x=ec.getContext('2d');
   const dest=a?a.createMediaStreamDestination():null;
   const ms=new MediaStream([...ec.captureStream(18).getVideoTracks(),...(dest?dest.stream.getAudioTracks():[])]);
-  const parts=[];let r;try{r=new MediaRecorder(ms,MIME?{mimeType:MIME,videoBitsPerSecond:10e6}:{})}catch(e){return $('#msg').textContent='Export failed to start.'}
+  const parts=[];let r;try{r=new MediaRecorder(ms,MIME?{mimeType:MIME,videoBitsPerSecond:(RES[cfg.res]||RES.max)[2]}:{})}catch(e){return $('#msg').textContent='Export failed to start.'}
   r.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};
-  let run=true;(function paint(){if(!run)return;x.fillStyle='#000';x.fillRect(0,0,960,720);if(pv.readyState>=2)x.drawImage(pv,0,0,960,720);requestAnimationFrame(paint)})();
+  let run=true;(function paint(){if(!run)return;x.fillStyle='#000';x.fillRect(0,0,ec.width,ec.height);if(pv.readyState>=2)x.drawImage(pv,0,0,ec.width,ec.height);requestAnimationFrame(paint)})();
   r.onstop=async()=>{run=false;const type=r.mimeType||MIME||'video/webm';const blob=new Blob(parts,{type});const name=(cur?cur.name.replace(/[^\w -]+/g,'').trim().replace(/\s+/g,'-'):'harberts8-reel')+'.'+(type.includes('mp4')?'mp4':'webm');
     exporting=null;$('#play').disabled=false;$('#export').disabled=false;
     if(NP&&NP.Filesystem&&NP.Share){try{$('#msg').textContent='Preparing your reel…';
@@ -987,7 +1073,7 @@ function applyCustom(){cam.dataset.finish=custom.fin;$('#vf').dataset.aid=custom
   document.querySelectorAll('#fins button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===custom.fin));
   document.querySelectorAll('#aids button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.aid===custom.aid));
   document.querySelectorAll('#units button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.u===custom.u));renderStk();ui()}
-function tick(){if(NP&&NP.Haptics)NP.Haptics.impact({style:'LIGHT'}).catch(()=>{})}
+function tick(){if(cfg.haptics&&NP&&NP.Haptics)NP.Haptics.impact({style:'LIGHT'}).catch(()=>{})}
 function addStk(s){const r=cam.getBoundingClientRect();const vy=(innerHeight*.28-r.top)/r.height*100;s.x=18+Math.random()*64;s.y=15+Math.random()*70;s.r=Math.round(Math.random()*16-8);custom.stk.push(s);sel=custom.stk.length-1;saveCustom();renderStk();tick()}
 $('#fins').innerHTML=FIN.map(f=>`<button type="button" data-f="${f[0]}"><b style="background:${f[2]}"></b>${f[1]}</button>`).join('');
 $('#stkgrid').innerHTML=Object.keys(STK).map(k=>`<button type="button" data-k="${k}" aria-label="${k} sticker">${STK[k]}</button>`).join('')+`<label>Your image<input type="file" id="stkimg" accept="image/*" hidden></label>`;
@@ -1048,8 +1134,44 @@ $('#speed').onclick=()=>{if(rec)return flash('Let go of Run before changing spee
  kn.addEventListener('pointerdown',e=>{e.preventDefault();kn.setPointerCapture(e.pointerId);kz={y:e.clientY,f:st.f}});
  kn.addEventListener('pointermove',e=>{if(!kz)return;const f=Math.min(48,Math.max(13,kz.f+(kz.y-e.clientY)*.25));if(Math.abs(f-st.f)>=.5){st.f=Math.round(f*2)/2;if(NP&&NP.Haptics&&Math.round(st.f)%3===0)NP.Haptics.selectionChanged&&NP.Haptics.selectionChanged().catch(()=>{});ui()}});
  ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>kn.addEventListener(ev,()=>{kz=null}));}
+/* ---------- resolution check ---------- */
+let probed=false,probing=null;
+async function probeMax(){if(!window.MediaRecorder||!MIME)return true;let s2,iv;try{
+  const old=cfg.res;cfg.res='max';applyRes();s2=cv.captureStream(30);const m=new MediaRecorder(s2,{mimeType:MIME,videoBitsPerSecond:RES.max[2]});const ch=[];
+  m.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};iv=setInterval(()=>{if(src.readyState>=2&&!rec)draw(performance.now())},60);
+  m.start(200);await new Promise(r=>setTimeout(r,1000));const done=new Promise(r=>m.onstop=r);m.stop();await done;
+  return ch.reduce((a,b)=>a+b.size,0)>800}catch(e){return false}finally{clearInterval(iv);if(s2)s2.getTracks().forEach(t=>t.stop())}}
+async function checkMax(announce){if(probing)return probing;probing=(async()=>{const ok=await probeMax();probing=null;probed=true;
+  if(!ok){cfg.res='high';applyRes();saveCfg();flash('This phone can\u2019t record 2880\u00d72160 here, so Harberts 8 uses 2160\u00d71620.');if(!$('#setp').hidden)setUI()}
+  else if(announce)$('#msg').textContent='2880\u00d72160 works on this phone.';return ok})();return probing}
+/* ---------- settings ---------- */
+async function saveCfg(){const d=await DB;if(!d)return;try{d.transaction('kv','readwrite').objectStore('kv').put(cfg,'cfg')}catch(e){}}
+function segSet(id,v){document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v)===String(v)))}
+function setUI(){
+  segSet('sres',cfg.res);segSet('sstock',st.bw?1:0);segSet('sgsz',cfg.gsz);segSet('sunit',custom.u);segSet('said',custom.aid);
+  $('#sgrain').value=cfg.grain;$('#vgrain').textContent=Math.round(cfg.grain*100)+'%';
+  $('#shal').value=cfg.hal;$('#vhal').textContent=Math.round(cfg.hal*100)+'%';
+  $('#svig').value=cfg.vig;$('#vvig').textContent=Math.round(cfg.vig*100)+'%';
+  $('#sexp').value=cfg.exp;$('#vexp').textContent=(cfg.exp>=0?'+':'')+cfg.exp.toFixed(2)+' stops';
+  $('#slift').value=cfg.lift;$('#vlift').textContent='+'+cfg.lift.toFixed(2)+' stops';
+  $('#sweave').checked=!!cfg.weave;$('#sdust').checked=!!cfg.dust;$('#shap').checked=!!cfg.haptics;$('#ssnd').checked=!!cfg.sound;
+  const dv=rolls.filter(r=>r.state!=='exposed').length,ex=rolls.length-dv;let bytes=0;rolls.forEach(r=>r.segs.forEach(g=>bytes+=g.blob&&g.blob.size||0));
+  $('#sstore').textContent=`${ex} exposed · ${dv} developed · ${(bytes/1048576).toFixed(0)} MB`;
+  $('#camres').textContent=src.videoWidth?`${src.videoWidth}×${src.videoHeight}`:'–';
+}
+$('#setbtn').onclick=()=>{stopPlay();setUI();$('#setp').hidden=false;tick()};
+$('#setdone').onclick=()=>{$('#setp').hidden=true;saveCfg()};
+$('#sres').onclick=e=>{const b=e.target.closest('[data-v]');if(!b||rec)return;cfg.res=b.dataset.v;applyRes();saveCfg();setUI();tick();if(live)startCam().then(()=>{if(cfg.res==='max')checkMax(true)})};
+$('#sstock').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;st.bw=+b.dataset.v;save();ui();setUI();tick()};
+$('#sgsz').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;cfg.gsz=+b.dataset.v;saveCfg();setUI();tick()};
+$('#sunit').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;custom.u=b.dataset.v;saveCustom();applyCustom();setUI();tick()};
+$('#said').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;custom.aid=b.dataset.v;saveCustom();applyCustom();setUI();tick()};
+[['sgrain','grain'],['shal','hal'],['svig','vig'],['sexp','exp'],['slift','lift']].forEach(([id,k])=>{$('#'+id).oninput=e=>{cfg[k]=+e.target.value;setUI()};$('#'+id).onchange=()=>saveCfg()});
+[['sweave','weave'],['sdust','dust'],['shap','haptics'],['ssnd','sound']].forEach(([id,k])=>{$('#'+id).onchange=e=>{cfg[k]=e.target.checked;saveCfg();tick()}});
+document.querySelector('#setp .chips').onclick=e=>{const b=e.target.closest('[data-e]');if(!b)return;cfg.exp=+b.dataset.e;cfg.lift=+b.dataset.l;saveCfg();setUI();tick()};
+$('#sdelall').onclick=async()=>{const n=rolls.filter(r=>r.state!=='exposed').length;if(!n)return;if(!await ask(`Delete all ${n} developed roll${n===1?'':'s'} from this phone? This cannot be undone.`))return;rolls=rolls.filter(r=>r.state==='exposed');saveRolls();sel2=null;cur=null;shelves();panel();setUI()};
 /* ---------- boot ---------- */
-(async()=>{const s=await load();rolls=(await kvGet('rolls'))||[];
+(async()=>{const s=await load();rolls=(await kvGet('rolls'))||[];{const c=await kvGet('cfg');if(c)cfg=Object.assign(cfg,c)}applyRes();
   if(s){let segs=s.segs;if(!segs&&s.clips&&s.clips.length){const d=(s.used||s.clips.length)/s.clips.length;segs=s.clips.map((b,i)=>({blob:b,start:i*d,dur:d,inPt:0}))}
     if(s.developed&&segs&&segs.length){rolls.unshift({id:Date.now().toString(36),name:'Roll 01',date:Date.now(),bw:s.bw||0,cart:s.cart||200,len:s.used||0,segs});saveRolls();segs=[];s.used=0;s.pos=0}
     Object.assign(st,{cart:s.cart||200,used:s.used||0,pos:s.pos!=null?s.pos:(s.used||0),segs:segs||[],bw:s.bw||0,slow:s.slow||0,loaded:s.loaded!==false,dxOnly:!!s.dxOnly,rid:s.rid||null,rname:s.rname||null});save()}{const c=await kvGet('custom');if(c)custom=Object.assign(custom,c)}applyCustom();ui();fit();setTimeout(fit,300);if(document.fonts)document.fonts.ready.then(fit);
