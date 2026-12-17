@@ -592,6 +592,7 @@ html.cmp .logo2{font-size:30px!important}
     <div class="b3row b3s">
       <div class="batt"><button class="pbtn" id="batt" type="button" aria-label="Battery check"></button><span class="eng">Batt</span><i id="battled"></i></div>
       <button class="tg tgh" id="flip" type="button" aria-pressed="false" aria-label="Switch between rear and front camera"><span class="eng off">Rear</span><span class="sock"><span class="nut"></span><span class="bat"></span></span><span class="eng on">Front</span></button>
+      <div class="batt"><button class="pbtn" id="reels" type="button" aria-label="Open the film closet to watch your developed rolls, without unloading"></button><span class="eng">Reels</span></div>
       <button class="svc" id="custom" type="button" aria-label="Customize the camera"><i></i><span class="eng">Service</span></button>
     </div>
     <p class="hint" id="hint">Hold Run to film.</p>
@@ -1045,7 +1046,7 @@ function shelves(){
 function panel(){
   stopPlay();$('#scanp').hidden=true;pcSize(960,720);const r=sel2&&rolls.find(x=>x.id===sel2.id);
   $('#pnew').hidden=!!r;$('#pexp').hidden=!(r&&!isDev(r));$('#pdev').hidden=!(r&&isDev(r));document.querySelector('.cab').classList.toggle('proj',!!(r&&isDev(r)));
-  $('#pnew .ptxt').textContent=st.loaded?'There is still a cartridge in the camera.':'The camera is empty. Tap a fresh cartridge to load it, or pick an exposed one to double expose.';
+  $('#fcarts').hidden=!!st.loaded;$('#pnew .ptxt').textContent=st.loaded?`${st.rname||'Your current roll'} is still in the camera, ${(st.used/4).toFixed(1)} of ${st.cart/4} ft filmed. Pick a developed roll below to watch it, then close the closet to keep filming.`:'The camera is empty. Tap a fresh cartridge to load it, or pick an exposed one to double expose.';
   if(r&&!isDev(r)){$('#ename').value=r.name;$('#estat').textContent=`${r.segs.length} shot${r.segs.length===1?'':'s'} · ${(r.len/4).toFixed(1)} of ${r.cart/4} ft exposed · ${r.bw?'black & white':'colour'} · not developed`;cur=null;list=[]}
   if(r&&isDev(r)){cur=r;list=r.segs.slice().sort((a,b)=>a.start-b.start);$('#empty').hidden=!!list.length;$('#rname').value=r.name;
     $('#rstat').textContent=`${r.segs.length} shot${r.segs.length===1?'':'s'} · ${(r.len/4).toFixed(1)} ft · ${Math.round(r.len)} s · ${r.bw?'black & white':'colour'} · developed ${fmtD(r.date)}`;if(list.length)cueSeg(0)}
@@ -1072,6 +1073,7 @@ async function unload(){
   setTimeout(()=>openCloset(selId),420);
 }
 $('#unload').onclick=unload;
+$('#reels').onclick=()=>{if(rec)return;const d=rolls.filter(isDev).sort((a,b)=>b.date-a.date)[0];openCloset(d?d.id:null);if(!d)flash('Nothing developed yet. Unload and develop a roll first.')};
 const STOCKS=[
  {id:'100d',short:'Daylight',name:'Daylight colour reversal',iso:'100D',bw:0,len:200,c1:'#f1e6c8',c2:'#e0562a',c3:'#2a2522',grain:.9,hal:1},
  {id:'500t',short:'Tungsten',name:'Tungsten colour, fast',iso:'500T',bw:0,len:200,c1:'#dfe8ef',c2:'#2f6fa8',c3:'#1b2733',grain:1.5,hal:1.4},
@@ -1100,12 +1102,13 @@ function develop(r){
 }
 let pvNode=null,pvGain=null;function pvAudio(){const a=audio();if(!a)return null;if(!pvNode){try{pvNode=a.createMediaElementSource(pv);pvGain=a.createGain();pvNode.connect(pvGain);pvGain.connect(a.destination)}catch(e){return null}}return pvGain}
 function cueSeg(i){const sg=list[i];if(!sg)return;idx=i;const u=bu(sg.blob);{const m=$('#music').value,on=!!(sg.snd&&(sg.k||1)===1&&(m==='rattle'||m==='snd'));if(on&&pvAudio()){pv.muted=false;pvGain.gain.value=1}else{pv.muted=true}}
-  const go=()=>{try{pv.currentTime=sg.inPt;pv.playbackRate=1/(sg.k||1)}catch(e){}if(playing)pv.play().catch(()=>{})};
+  const go=()=>{try{pv.currentTime=sg.inPt;pv.playbackRate=1/(sg.k||1)}catch(e){}if(playing)pvPlay()};
   if(pv.dataset.u!==u){pv.dataset.u=u;pv.src=u;pv.onloadedmetadata=go}else go()}
 function segEnd(){if(!playing)return;const sg=list[idx];if(!sg)return;if(pv.currentTime>=sg.inPt+sg.dur/(sg.k||1)-.04||pv.ended){if(idx<list.length-1)cueSeg(idx+1);else{stopPlay();if(exporting)exporting()}return}requestAnimationFrame(segEnd)}
 pv.onplaying=()=>requestAnimationFrame(segEnd);
 pv.onended=()=>{if(!playing)return;if(idx<list.length-1)cueSeg(idx+1);else{stopPlay();if(exporting)exporting()}};
-function playFrom(i){playing=true;cueSeg(i);pv.play().catch(()=>{})}
+function pvPlay(){const p=pv.play();if(p&&p.catch)p.catch(()=>{if(!playing)return;pv.muted=true;pv.play().catch(()=>{})})}
+function playFrom(i){playing=true;cueSeg(i);pvPlay()}
 /* fit everything on one screen */
 function fit(){const fr=$('#fullp').getBoundingClientRect(),W=fr.width||innerWidth,H=Math.max(fr.height||0,innerHeight);const ps=getComputedStyle($('#probe'));
   const t=parseFloat(ps.paddingTop)||0,b=parseFloat(ps.paddingBottom)||0;const root=document.documentElement;
