@@ -766,6 +766,12 @@ body.editmode #stage{left:0!important;top:0!important;height:var(--dh,900px)!imp
     <div class="setp" id="setp" hidden>
       <div class="sethd"><h3>Settings</h3><button class="sdone" id="setdone" type="button">Done</button></div>
       <div class="setsc">
+        <h4>Your footage</h4>
+        <div class="grp">
+          <div class="sr"><span>Clips stored in the app</span><b id="nclips">–</b></div>
+          <button class="rbtn red" id="extract" type="button" style="width:100%;margin:6px 0 4px">Extract all clips</button>
+        </div>
+        <p class="sn" id="extmsg">Saves every take from every roll, including the one in the camera, as separate video files. Pick Save Videos for Photos or Save to Files. These are the plain takes without the film look; use Export roll on a developed roll for the graded film.</p>
         <h4>Recording</h4>
         <div class="grp">
           <div class="sr"><span>Resolution</span></div>
@@ -1073,6 +1079,29 @@ async function unload(){
   setTimeout(()=>openCloset(selId),420);
 }
 $('#unload').onclick=unload;
+/*reels*/
+/* ---------- extract every clip ---------- */
+function allClips(){const seen=new Set(),out=[];const add=(rn,segs)=>{(segs||[]).slice().sort((a,b)=>a.start-b.start).forEach(sg=>{if(!sg||!sg.blob||!sg.blob.size)return;const k=sg.blob.size+'|'+sg.blob.type;if(seen.has(sg.blob)||seen.has(k))return;seen.add(sg.blob);seen.add(k);out.push({rn,blob:sg.blob,snd:sg.snd})})};
+  rolls.slice().sort((a,b)=>(a.date||0)-(b.date||0)).forEach(r=>add(r.name,r.segs));if(st.segs&&st.segs.length)add((st.rname||'In camera'),st.segs);
+  const cnt={};return out.map(c=>{cnt[c.rn]=(cnt[c.rn]||0)+1;const ext=/mp4/.test(c.blob.type)?'mp4':/quicktime/.test(c.blob.type)?'mov':'webm';
+    return {...c,name:`${c.rn.replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-')||'Roll'}_shot-${String(cnt[c.rn]).padStart(2,'0')}.${ext}`}})}
+function countClips(){const n=allClips().length;$('#nclips').textContent=n;$('#extract').disabled=!n;$('#extract').textContent=n?`Extract all ${n} clip${n===1?'':'s'}`:'No clips yet'}
+async function blobToFile(blob,path){const CH=3*1024*1024;let first=true,uri=null;
+  for(let o=0;o<blob.size;o+=CH){const b64=await new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>ok(String(fr.result).split(',')[1]||'');fr.onerror=no;fr.readAsDataURL(blob.slice(o,o+CH))});
+    if(first){uri=(await NP.Filesystem.writeFile({path,data:b64,directory:'CACHE',recursive:true})).uri;first=false}else await NP.Filesystem.appendFile({path,data:b64,directory:'CACHE'})}
+  return uri}
+$('#extract').onclick=async()=>{const cl=allClips(),m=$('#extmsg'),bt=$('#extract');if(!cl.length)return;bt.disabled=true;
+  try{
+    if(NP&&NP.Filesystem&&NP.Share){const uris=[];for(let i=0;i<cl.length;i++){m.textContent=`Preparing clip ${i+1} of ${cl.length}…`;uris.push(await blobToFile(cl[i].blob,'h8clips/'+cl[i].name))}
+      for(let i=0;i<uris.length;i+=30){m.textContent=uris.length>30?`Saving clips ${i+1}–${Math.min(i+30,uris.length)} of ${uris.length}. Choose Save Videos or Save to Files.`:'Choose Save Videos for Photos, or Save to Files.';
+        await NP.Share.share({title:'Harberts 8 clips',files:uris.slice(i,i+30)})}
+      m.textContent=`${cl.length} clip${cl.length===1?'':'s'} handed to the share sheet.`}
+    else{const files=cl.map(c=>new File([c.blob],c.name,{type:c.blob.type||'video/mp4'}));
+      if(navigator.canShare&&navigator.canShare({files})){await navigator.share({files,title:'Harberts 8 clips'});m.textContent=`${cl.length} clips shared.`}
+      else{for(const f of files){const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();await new Promise(r=>setTimeout(r,400))}m.textContent=`${cl.length} clips downloaded.`}}
+  }catch(e){m.textContent=/cancel/i.test(String(e&&e.message||e))?'Cancelled. Nothing was deleted; try again any time.':'Could not save the clips: '+(e&&e.message||e)}
+  bt.disabled=false};
+
 $('#reels').onclick=()=>{if(rec)return;const d=rolls.filter(isDev).sort((a,b)=>b.date-a.date)[0];openCloset(d?d.id:null);if(!d)flash('Nothing developed yet. Unload and develop a roll first.')};
 const STOCKS=[
  {id:'100d',short:'Daylight',name:'Daylight colour reversal',iso:'100D',bw:0,len:200,c1:'#f1e6c8',c2:'#e0562a',c3:'#2a2522',grain:.9,hal:1},
@@ -1314,7 +1343,7 @@ function setUI(){
   $('#sstore').textContent=`${ex} exposed · ${dv} developed · ${(bytes/1048576).toFixed(0)} MB`;
   $('#camres').textContent=src.videoWidth?`${src.videoWidth}×${src.videoHeight}`:'–';
 }
-$('#setbtn').onclick=()=>{stopPlay();setUI();$('#setp').hidden=false;tick()};
+$('#setbtn').onclick=()=>{stopPlay();setUI();countClips();$('#setp').hidden=false;tick()};
 $('#setdone').onclick=()=>{$('#setp').hidden=true;saveCfg()};
 $('#sres').onclick=e=>{const b=e.target.closest('[data-v]');if(!b||rec)return;cfg.res=b.dataset.v;applyRes();saveCfg();setUI();tick();if(live)startCam().then(()=>{if(cfg.res==='max')checkMax(true)})};
 $('#sstock').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;st.bw=+b.dataset.v;save();ui();setUI();tick()};
